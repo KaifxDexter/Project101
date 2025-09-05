@@ -1,5 +1,56 @@
 import type { Campaign, Donation } from './types';
 
-export const campaigns: Campaign[] = [];
+export const campaigns: Campaign[] = [
+  {
+    id: '1',
+    title: 'Help Priya Fight a Rare Medical Condition',
+    description:
+      "Priya, a vibrant 24-year-old, has been diagnosed with a rare autoimmune disorder that requires immediate and intensive treatment. Her family has exhausted their savings, and they need our help to cover the mounting medical bills. Your donation can give Priya a fighting chance at a healthy life.",
+    goal: 50000,
+    currentAmount: 12000,
+    imageUrl: 'https://picsum.photos/600/400',
+    imageHint: 'young woman',
+  },
+  {
+    id: '2',
+    title: "Support Arun's Dream of Higher Education",
+    description:
+      "Arun is a brilliant student from a low-income family who has earned a spot at a prestigious university. However, without financial assistance, he won't be able to afford the tuition and living expenses. Let's come together to help Arun pursue his dream and build a brighter future for himself and his community.",
+    goal: 25000,
+    currentAmount: 18000,
+    imageUrl: 'https://picsum.photos/600/400',
+    imageHint: 'male student',
+  },
+  {
+    id: '3',
+    title: 'Rebuild a Village Devastated by Floods',
+    description:
+      'A recent flood has destroyed homes and livelihoods in a remote village, leaving families displaced and without basic necessities. We are raising funds to provide emergency relief, including food, shelter, and medical supplies, and to help the community rebuild their lives from the ground up.',
+    goal: 100000,
+    currentAmount: 45000,
+    imageUrl: 'https://picsum.photos/600/400',
+    imageHint: 'disaster relief',
+  },
+  {
+    id: '4',
+    title: 'Provide Clean Drinking Water to a Rural School',
+    description:
+      'Students at a rural school are falling ill due to contaminated water sources. We aim to install a water purification system that will provide safe and clean drinking water for hundreds of children, improving their health and allowing them to focus on their education.',
+    goal: 15000,
+    currentAmount: 7500,
+    imageUrl: 'https://picsum.photos/600/400',
+    imageHint: 'children school',
+  },
+  {
+    id: '5',
+    title: 'Save a Local Animal Shelter from Closing Down',
+    description:
+      'A beloved local animal shelter is on the brink of closure due to a lack of funding. Your contribution will help provide food, medical care, and a safe haven for dozens of abandoned and rescued animals, giving them a second chance at finding a loving home.',
+    goal: 30000,
+    currentAmount: 22000,
+    imageUrl: 'https://picsum.photos/600/400',
+    imageHint: 'animal shelter',
+  },
+];
 
 export const donationHistory: Donation[] = [];

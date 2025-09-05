@@ -61,8 +61,11 @@
 
 .gradient-bg {
   background-color: #0c1120;
-  background-image:
-    radial-gradient(at 20% 20%, hsla(212, 80%, 30%, 0.3) 0px, transparent 50%),
+  background-image: radial-gradient(
+      at 20% 20%,
+      hsla(212, 80%, 30%, 0.3) 0px,
+      transparent 50%
+    ),
     radial-gradient(at 80% 20%, hsla(280, 70%, 40%, 0.25) 0px, transparent 50%),
     radial-gradient(at 20% 80%, hsla(30, 90%, 60%, 0.3) 0px, transparent 50%),
     radial-gradient(at 80% 80%, hsla(210, 80%, 50%, 0.25) 0px, transparent 50%);
@@ -75,3 +78,24 @@
   border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
 }
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.embla__slide {
+  transition:
+    transform 500ms ease-in-out,
+    opacity 500ms ease-in-out;
+  opacity: 0.5;
+  transform: scale(0.9);
+}
+
+.embla__slide--selected {
+  opacity: 1;
+  transform: scale(1);
+}
+
