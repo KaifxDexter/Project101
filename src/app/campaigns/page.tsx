@@ -8,10 +8,23 @@ import {
 } from '@/components/ui/carousel';
 import { CampaignCard } from '@/components/CampaignCard';
 import { campaigns } from '@/lib/data';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Home } from 'lucide-react';
 
 export default function CampaignsPage() {
   return (
-    <div className="min-h-screen w-full gradient-bg flex flex-col items-center justify-center p-4 overflow-hidden">
+    <div className="min-h-screen w-full gradient-bg flex flex-col items-center justify-center p-4 overflow-hidden relative">
+      <Link href="/" passHref>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="absolute top-8 left-8 glass-button"
+          style={{ color: '#f5f5e0' }}
+        >
+          <Home className="h-6 w-6" />
+        </Button>
+      </Link>
       <h1 className="text-4xl font-bold text-center mb-8" style={{ color: '#f5f5e0' }}>
         Support a Cause
       </h1>
