@@ -63,9 +63,9 @@ export default function CampaignCard({ campaign, isFlipped, onFlip }: CampaignCa
 
         {/* Card Back */}
         <div className="absolute w-full h-full backface-hidden rotate-y-180 overflow-hidden rounded-3xl shadow-2xl shadow-black/30 p-6 flex flex-col justify-between bg-card">
-            <div>
-                <h3 className="text-xl font-bold uppercase mb-2">{campaign.title}</h3>
-                <h4 className="font-semibold text-primary mb-4">The Full Story</h4>
+            <div className='flex flex-col gap-4'>
+                <h3 className="text-xl font-bold uppercase">{campaign.title}</h3>
+                <h4 className="font-semibold text-primary">The Full Story</h4>
                 <p className="text-sm text-muted-foreground leading-relaxed font-bold">
                     {campaign.description} This is an extended story providing more details about the cause. We aim to make a significant impact by addressing the root problems and creating long-lasting change. Your support is crucial for our success. Join us in making a difference.
                 </p>

@@ -45,7 +45,7 @@ export default function Home() {
         <p className="text-lg text-muted-foreground mb-6 font-bold">
           Support causes you care about, one donation at a time.
         </p>
-        <Button asChild size="lg" variant="secondary" className="bg-black/20 hover:bg-black/40 text-white">
+        <Button asChild size="lg" variant="secondary" className="bg-black/50 hover:bg-black/70 text-white">
           <Link href="/scan">
             <QrCode className="mr-2 h-5 w-5" />
             Scan a QR Code
@@ -72,8 +72,8 @@ export default function Home() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="hidden md:flex text-white hover:text-primary" />
-        <CarouselNext className="hidden md:flex text-white hover:text-primary"/>
+        <CarouselPrevious className="text-white hover:text-primary bg-black/50 hover:bg-black/70 border-none" />
+        <CarouselNext className="text-white hover:text-primary bg-black/50 hover:bg-black/70 border-none"/>
       </Carousel>
     </div>
   );
