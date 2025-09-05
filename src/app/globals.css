@@ -4,6 +4,7 @@
 
 body {
   font-family: 'PT Sans', sans-serif;
+  font-weight: 700;
 }
 
 @layer base {
