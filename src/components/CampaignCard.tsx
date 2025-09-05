@@ -39,16 +39,16 @@ export function CampaignCard({ campaign }: { campaign: Campaign }) {
               />
             </div>
             <CardContent className="p-4 flex flex-col flex-grow">
-              <h3 className="text-lg font-bold mb-2">{campaign.title}</h3>
+              <h3 className="text-lg font-bold mb-2 text-white">{campaign.title}</h3>
 
               <div className="my-4">
                 <Progress value={progress} className="h-2" />
-                <div className="flex justify-between text-sm mt-1">
+                <div className="flex justify-between text-sm mt-1 text-white">
                   <span>Raised: ${campaign.currentAmount.toLocaleString()}</span>
                   <span>Goal: ${campaign.goal.toLocaleString()}</span>
                 </div>
               </div>
-              <p className="text-sm text-gray-300 flex-grow">
+              <p className="text-sm text-white/90 flex-grow">
                 {campaign.description.substring(0, 100)}...
               </p>
               <Button className="w-full mt-auto glass-button">
@@ -62,8 +62,8 @@ export function CampaignCard({ campaign }: { campaign: Campaign }) {
         <div className="absolute w-full h-full backface-hidden rotate-y-180">
           <Card className="w-full h-full glass-card flex flex-col overflow-hidden">
             <CardContent className="p-6 flex flex-col flex-grow">
-              <h3 className="text-lg font-bold mb-2">{campaign.title}</h3>
-              <p className="text-sm text-gray-200 flex-grow overflow-y-auto">
+              <h3 className="text-lg font-bold mb-2 text-white">{campaign.title}</h3>
+              <p className="text-sm text-white/90 flex-grow overflow-y-auto">
                 {campaign.description}
               </p>
               <Button className="w-full mt-auto glass-button">
