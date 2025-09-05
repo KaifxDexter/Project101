@@ -63,7 +63,7 @@ export default function Home() {
       >
         <CarouselContent className="-ml-4">
           {campaigns.map((campaign, index) => (
-            <CarouselItem key={campaign.id} className="basis-3/4 md:basis-full pl-4">
+            <CarouselItem key={campaign.id} className="basis-full pl-4">
                 <CampaignCard 
                     campaign={campaign}
                     isFlipped={flippedCard === campaign.id}
