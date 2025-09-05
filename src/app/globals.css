@@ -10,8 +10,8 @@ body {
   :root {
     --background: 224 71% 4%;
     --foreground: 210 40% 98%;
-    --card: 210 40% 98%;
-    --card-foreground: 210 40% 9.8%;
+    --card: 224 71% 8%;
+    --card-foreground: 210 40% 98%;
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
     --primary: 217.2 91.2% 59.8%;
@@ -38,8 +38,8 @@ body {
   .dark {
     --background: 224 71% 4%;
     --foreground: 210 40% 98%;
-    --card: 210 40% 98%;
-    --card-foreground: 210 40% 9.8%;
+    --card: 224 71% 8%;
+    --card-foreground: 210 40% 98%;
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
     --primary: 217.2 91.2% 59.8%;
@@ -70,10 +70,9 @@ body {
 }
 
 .glass-card {
-    background: rgba(22, 23, 34, 0.5);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+    border: 1px solid hsl(var(--border));
 }
 
 .btn-donate-gradient {

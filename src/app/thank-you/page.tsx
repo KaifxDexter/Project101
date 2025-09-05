@@ -34,7 +34,7 @@ async function GratitudeMessage({
   });
 
   return (
-    <p className="text-lg leading-relaxed text-center">
+    <p className="text-lg leading-relaxed text-center font-bold">
       &ldquo;{thankYouMessage}&rdquo;
     </p>
   );
@@ -69,8 +69,8 @@ export default function ThankYouPage({ searchParams }: ThankYouPageProps) {
             <div className="bg-primary rounded-full p-3 mb-4">
                 <Heart className="h-10 w-10 text-primary-foreground" fill="currentColor"/>
             </div>
-          <CardTitle className="text-3xl font-headline">Thank You, {donorName || 'Giver'}!</CardTitle>
-          <CardDescription className="text-base">Your contribution makes a world of difference.</CardDescription>
+          <CardTitle className="text-3xl font-bold font-headline">Thank You, {donorName || 'Giver'}!</CardTitle>
+          <CardDescription className="text-base font-bold">Your contribution makes a world of difference.</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col items-center gap-8">
             <div className="w-full bg-black/20 p-6 rounded-lg">
@@ -84,7 +84,7 @@ export default function ThankYouPage({ searchParams }: ThankYouPageProps) {
               />
             </Suspense>
           ) : (
-            <p>Thank you for your donation!</p>
+            <p className="font-bold">Thank you for your donation!</p>
           )}
           </div>
           <div className="flex items-center text-green-400 font-bold text-xl">

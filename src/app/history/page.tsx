@@ -11,8 +11,8 @@ export default function HistoryPage() {
 
       <Card className="mb-8 glass-card">
         <CardHeader>
-          <CardTitle className="text-xl font-headline">Total Contributions</CardTitle>
-          <CardDescription>Thank you for your generosity!</CardDescription>
+          <CardTitle className="text-xl font-bold font-headline">Total Contributions</CardTitle>
+          <CardDescription className="font-bold">Thank you for your generosity!</CardDescription>
         </CardHeader>
         <CardContent>
           <p className="text-4xl font-bold text-primary">
@@ -29,8 +29,8 @@ export default function HistoryPage() {
               <div className="col-span-2">
                 <p className="font-bold">{donation.campaignTitle}</p>
                 <div className="flex items-center gap-4 text-sm text-muted-foreground mt-1">
-                   <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4"/>{donation.date}</span>
-                   <span className="flex items-center gap-1.5"><Hash className="w-4 h-4"/>{donation.id}</span>
+                   <span className="flex items-center gap-1.5 font-bold"><Calendar className="w-4 h-4"/>{donation.date}</span>
+                   <span className="flex items-center gap-1.5 font-bold"><Hash className="w-4 h-4"/>{donation.id}</span>
                 </div>
               </div>
               <div className="flex items-center justify-end text-right">

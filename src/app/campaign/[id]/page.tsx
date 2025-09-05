@@ -39,18 +39,18 @@ export default function CampaignPage({ params }: { params: { id: string } }) {
           </div>
         </CardHeader>
         <CardContent className="p-6">
-          <CardTitle className="text-3xl font-headline mb-4 uppercase">{campaign.title}</CardTitle>
+          <CardTitle className="text-3xl font-bold font-headline mb-4 uppercase">{campaign.title}</CardTitle>
           <div className="mb-6">
             <div className="flex justify-between items-center mb-2 text-sm text-muted-foreground">
-              <span>
+              <span className='font-bold'>
                 <span className="font-bold text-foreground">${campaign.currentAmount.toLocaleString()}</span> raised
               </span>
               <span className="font-bold text-foreground">${campaign.goal.toLocaleString()}</span>
             </div>
             <Progress value={progress} className="h-3" />
-            <p className="text-right text-sm mt-1 text-muted-foreground">{Math.round(progress)}% of goal</p>
+            <p className="text-right text-sm mt-1 text-muted-foreground font-bold">{Math.round(progress)}% of goal</p>
           </div>
-          <CardDescription className="text-base leading-relaxed mb-8">
+          <CardDescription className="text-base leading-relaxed mb-8 font-bold">
             {campaign.description}
           </CardDescription>
 

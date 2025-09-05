@@ -39,10 +39,10 @@ export default function CampaignCard({ campaign, isFlipped, onFlip }: CampaignCa
           </div>
           <div className="p-6 flex flex-col justify-between h-1/2">
             <div>
-              <p className="text-muted-foreground mb-4">{campaign.description.substring(0, 100)}...</p>
+              <p className="text-muted-foreground mb-4 font-bold">{campaign.description.substring(0, 100)}...</p>
               <div className="space-y-2">
                 <Progress value={progress} className="h-2 bg-white/20" />
-                <div className="flex justify-between text-xs text-muted-foreground">
+                <div className="flex justify-between text-xs text-muted-foreground font-bold">
                   <span>${campaign.currentAmount.toLocaleString()}</span>
                   <span>${campaign.goal.toLocaleString()}</span>
                 </div>
@@ -66,7 +66,7 @@ export default function CampaignCard({ campaign, isFlipped, onFlip }: CampaignCa
             <div>
                 <h3 className="text-xl font-bold uppercase mb-2">{campaign.title}</h3>
                 <h4 className="font-semibold text-primary mb-4">The Full Story</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <p className="text-sm text-muted-foreground leading-relaxed font-bold">
                     {campaign.description} This is an extended story providing more details about the cause. We aim to make a significant impact by addressing the root problems and creating long-lasting change. Your support is crucial for our success. Join us in making a difference.
                 </p>
             </div>
