@@ -16,7 +16,7 @@ export default function ScanPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 flex items-center justify-center h-full">
-      <Card className="w-full max-w-md text-center bg-black">
+      <Card className="w-full max-w-md text-center bg-card">
         <CardHeader>
           <CardTitle className="text-2xl font-bold font-headline">Scan to Donate</CardTitle>
           <CardDescription className="font-bold">
