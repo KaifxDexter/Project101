@@ -10,6 +10,7 @@ export const campaigns: Campaign[] = [
     currentAmount: 12000,
     imageUrl: 'https://picsum.photos/600/400',
     imageHint: 'young woman',
+    qrCodeUrl: 'https://storage.googleapis.com/stabl-media/qr-code-85245952.png',
   },
   {
     id: '2',
@@ -20,6 +21,7 @@ export const campaigns: Campaign[] = [
     currentAmount: 18000,
     imageUrl: 'https://picsum.photos/600/400',
     imageHint: 'male student',
+    qrCodeUrl: 'https://storage.googleapis.com/stabl-media/qr-code-85245952.png',
   },
   {
     id: '3',
@@ -30,6 +32,7 @@ export const campaigns: Campaign[] = [
     currentAmount: 45000,
     imageUrl: 'https://picsum.photos/600/400',
     imageHint: 'disaster relief',
+    qrCodeUrl: 'https://storage.googleapis.com/stabl-media/qr-code-85245952.png',
   },
   {
     id: '4',
@@ -40,6 +43,7 @@ export const campaigns: Campaign[] = [
     currentAmount: 7500,
     imageUrl: 'https://picsum.photos/600/400',
     imageHint: 'children school',
+    qrCodeUrl: 'https://storage.googleapis.com/stabl-media/qr-code-85245952.png',
   },
   {
     id: '5',
