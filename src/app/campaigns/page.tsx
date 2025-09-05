@@ -21,7 +21,7 @@ export default function CampaignsPage() {
           loop: true,
           slidesToScroll: 1,
         }}
-        className="w-full max-w-4xl"
+        className="w-full max-w-sm md:max-w-4xl"
       >
         <CarouselContent>
           {campaigns.map((campaign) => (
