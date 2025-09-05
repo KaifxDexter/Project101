@@ -1,0 +1,46 @@
+'use client';
+
+import { useRouter } from 'next/navigation';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { QrCode, Upload } from 'lucide-react';
+
+export default function ScanPage() {
+  const router = useRouter();
+
+  const handleSimulateScan = () => {
+    // In a real app, this would be the result of a QR scan
+    const campaignId = '1'; 
+    router.push(`/campaign/${campaignId}`);
+  };
+
+  return (
+    <div className="container mx-auto px-4 py-8 flex items-center justify-center h-full">
+      <Card className="w-full max-w-md text-center">
+        <CardHeader>
+          <CardTitle className="text-2xl font-headline">Scan to Donate</CardTitle>
+          <CardDescription>
+            Point your camera at a campaign's QR code to get started.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col items-center gap-6">
+          <div className="w-64 h-64 border-4 border-dashed border-primary/50 rounded-lg flex items-center justify-center bg-primary/10">
+            <QrCode className="w-24 h-24 text-primary/70" />
+          </div>
+          <p className="text-muted-foreground text-sm">
+            Place the QR code inside the frame.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 w-full">
+            <Button onClick={handleSimulateScan} className="w-full">
+              Simulate Scan
+            </Button>
+            <Button variant="secondary" className="w-full">
+              <Upload className="mr-2 h-4 w-4" />
+              Upload from Photos
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
