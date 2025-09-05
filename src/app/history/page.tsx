@@ -7,9 +7,9 @@ export default function HistoryPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold font-headline mb-8">Donation History</h1>
+      <h1 className="text-3xl font-bold font-headline mb-8 text-white">Donation History</h1>
 
-      <Card className="mb-8 bg-primary/10 border-primary/20">
+      <Card className="mb-8 glass-card">
         <CardHeader>
           <CardTitle className="text-xl font-headline">Total Contributions</CardTitle>
           <CardDescription>Thank you for your generosity!</CardDescription>
@@ -22,9 +22,9 @@ export default function HistoryPage() {
       </Card>
 
       <div className="space-y-4">
-        <h2 className="text-2xl font-bold font-headline">Your Donations</h2>
+        <h2 className="text-2xl font-bold font-headline text-white">Your Donations</h2>
         {donationHistory.map((donation) => (
-          <Card key={donation.id} className="hover:shadow-md transition-shadow">
+          <Card key={donation.id} className="glass-card hover:bg-white/10 transition-colors">
             <CardContent className="p-4 grid grid-cols-3 items-center gap-4">
               <div className="col-span-2">
                 <p className="font-bold">{donation.campaignTitle}</p>

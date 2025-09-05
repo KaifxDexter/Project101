@@ -15,7 +15,7 @@ export default function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-background/80 backdrop-blur-sm border-t z-10 md:hidden">
+    <nav className="fixed bottom-0 left-0 right-0 bg-black/30 backdrop-blur-lg border-t border-white/10 z-10 md:hidden">
       <div className="container mx-auto grid grid-cols-3 h-20">
         {navItems.map((item) => {
           const isActive = pathname === item.href;

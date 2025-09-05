@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { generatePersonalizedThankYouMessage } from '@/ai/flows/personalized-thank-you-messages';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { CheckCircle, Gift, Heart, Loader2 } from 'lucide-react';
+import { CheckCircle, Heart } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 
 interface ThankYouPageProps {
@@ -43,9 +43,9 @@ async function GratitudeMessage({
 function GratitudeMessageSkeleton() {
     return (
         <div className="space-y-3 text-center">
-            <Skeleton className="h-4 w-3/4 mx-auto" />
-            <Skeleton className="h-4 w-full mx-auto" />
-            <Skeleton className="h-4 w-5/6 mx-auto" />
+            <Skeleton className="h-4 w-3/4 mx-auto bg-white/10" />
+            <Skeleton className="h-4 w-full mx-auto bg-white/10" />
+            <Skeleton className="h-4 w-5/6 mx-auto bg-white/10" />
         </div>
     )
 }
@@ -64,7 +64,7 @@ export default function ThankYouPage({ searchParams }: ThankYouPageProps) {
 
   return (
     <div className="container mx-auto px-4 py-8 flex items-center justify-center h-full">
-      <Card className="w-full max-w-lg text-center shadow-lg">
+      <Card className="w-full max-w-lg text-center shadow-lg glass-card">
         <CardHeader className="items-center">
             <div className="bg-primary rounded-full p-3 mb-4">
                 <Heart className="h-10 w-10 text-primary-foreground" fill="currentColor"/>
@@ -73,7 +73,7 @@ export default function ThankYouPage({ searchParams }: ThankYouPageProps) {
           <CardDescription className="text-base">Your contribution makes a world of difference.</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col items-center gap-8">
-            <div className="w-full bg-muted p-6 rounded-lg">
+            <div className="w-full bg-black/20 p-6 rounded-lg">
           {isValid ? (
             <Suspense fallback={<GratitudeMessageSkeleton />}>
               <GratitudeMessage
@@ -87,11 +87,11 @@ export default function ThankYouPage({ searchParams }: ThankYouPageProps) {
             <p>Thank you for your donation!</p>
           )}
           </div>
-          <div className="flex items-center text-green-600 dark:text-green-400 font-bold text-xl">
+          <div className="flex items-center text-green-400 font-bold text-xl">
             <CheckCircle className="mr-2 h-6 w-6"/>
             <span>Donation of ${donationAmount} successful!</span>
           </div>
-          <Button asChild size="lg" className="w-full">
+          <Button asChild size="lg" className="w-full btn-donate-gradient text-white">
             <Link href="/">Done</Link>
           </Button>
         </CardContent>

@@ -21,9 +21,9 @@ export default function DonationForm({ campaignName }: { campaignName: string })
   const formAction = handleDonation.bind(null, campaignName);
 
   return (
-    <Card className="bg-primary/5 border-primary/10">
+    <Card className="bg-transparent border-none shadow-none">
       <CardHeader>
-        <CardTitle className="font-headline text-xl text-primary">Make a Donation</CardTitle>
+        <CardTitle className="font-headline text-xl text-white">Make a Donation</CardTitle>
       </CardHeader>
       <CardContent>
         <form action={formAction}>
@@ -33,7 +33,10 @@ export default function DonationForm({ campaignName }: { campaignName: string })
                 key={pa}
                 type="button"
                 variant={amount === pa ? 'default' : 'secondary'}
-                className={cn('h-14 text-lg font-bold', amount === pa && 'bg-accent text-accent-foreground hover:bg-accent/90')}
+                className={cn(
+                  'h-14 text-lg font-bold bg-white/10 text-white hover:bg-white/20', 
+                  amount === pa && 'bg-blue-500 hover:bg-blue-600'
+                )}
                 onClick={() => handlePresetClick(pa)}
               >
                 ${pa}
@@ -49,28 +52,28 @@ export default function DonationForm({ campaignName }: { campaignName: string })
                 id="custom-amount"
                 name="amount"
                 type="number"
-                placeholder="Or enter custom amount"
+                placeholder="Custom amount"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="h-14 pl-8 text-lg"
+                className="h-14 pl-8 text-lg bg-white/10 border-white/20 text-white placeholder:text-muted-foreground"
                 required
               />
             </div>
           </div>
           
           <div className="mb-6">
-            <Label htmlFor="donor-name">Your Name</Label>
+            <Label htmlFor="donor-name" className="text-white/80">Your Name</Label>
             <Input 
                 id="donor-name" 
                 name="donorName" 
                 placeholder="Enter your name" 
-                className="h-12"
+                className="h-12 bg-white/10 border-white/20 text-white placeholder:text-muted-foreground"
                 defaultValue="Anonymous Giver"
                 required
             />
           </div>
 
-          <Button type="submit" size="lg" className="w-full h-14 text-lg font-bold">
+          <Button type="submit" size="lg" className="w-full h-14 text-lg font-bold btn-donate-gradient text-white">
             <Sparkles className="mr-2 h-5 w-5" />
             Donate Now
           </Button>

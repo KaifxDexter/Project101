@@ -16,7 +16,7 @@ export default function ScanPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 flex items-center justify-center h-full">
-      <Card className="w-full max-w-md text-center">
+      <Card className="w-full max-w-md text-center glass-card">
         <CardHeader>
           <CardTitle className="text-2xl font-headline">Scan to Donate</CardTitle>
           <CardDescription>
@@ -31,10 +31,10 @@ export default function ScanPage() {
             Place the QR code inside the frame.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 w-full">
-            <Button onClick={handleSimulateScan} className="w-full">
+            <Button onClick={handleSimulateScan} className="w-full btn-donate-gradient text-white">
               Simulate Scan
             </Button>
-            <Button variant="secondary" className="w-full">
+            <Button variant="secondary" className="w-full bg-white/10 hover:bg-white/20 text-white">
               <Upload className="mr-2 h-4 w-4" />
               Upload from Photos
             </Button>

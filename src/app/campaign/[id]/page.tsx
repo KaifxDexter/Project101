@@ -16,7 +16,7 @@ export default function CampaignPage({ params }: { params: { id: string } }) {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <Card>
+      <Card className="glass-card">
         <CardHeader className="p-0">
           <div className="aspect-video relative">
             <Image
@@ -30,7 +30,7 @@ export default function CampaignPage({ params }: { params: { id: string } }) {
           </div>
         </CardHeader>
         <CardContent className="p-6">
-          <CardTitle className="text-3xl font-headline mb-4">{campaign.title}</CardTitle>
+          <CardTitle className="text-3xl font-headline mb-4 uppercase">{campaign.title}</CardTitle>
           <div className="mb-6">
             <div className="flex justify-between items-center mb-2 text-sm text-muted-foreground">
               <span>

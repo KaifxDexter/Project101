@@ -1,21 +1,40 @@
-import Link from 'next/link';
-import Image from 'next/image';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, QrCode } from 'lucide-react';
+'use client';
+import { useState } from 'react';
 import { campaigns } from '@/lib/data';
+import CampaignCard from '@/components/CampaignCard';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
+import { ArrowRight, QrCode } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 export default function Home() {
+  const [flippedCard, setFlippedCard] = useState<string | null>(null);
+
+  const handleFlip = (id: string) => {
+    setFlippedCard(flippedCard === id ? null : id);
+  };
+
   return (
-    <div className="container mx-auto px-4 py-8">
-      <section className="text-center mb-12">
-        <h1 className="text-4xl font-bold font-headline text-primary mb-2">
+    <div className="container mx-auto px-4 py-8 relative overflow-hidden h-full flex flex-col items-center justify-center">
+      <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-blue-900/20 via-transparent to-purple-900/20 mix-blend-screen opacity-50 z-0"></div>
+      <div className="absolute -top-1/4 -left-1/4 w-1/2 h-1/2 bg-blue-500/10 rounded-full filter blur-3xl animate-pulse"></div>
+      <div className="absolute -bottom-1/4 -right-1/4 w-1/2 h-1/2 bg-purple-500/10 rounded-full filter blur-3xl animate-pulse animation-delay-4000"></div>
+      
+      <section className="text-center mb-8 z-10">
+        <h1 className="text-4xl font-bold font-headline text-white mb-2">
           GiveGreen
         </h1>
         <p className="text-lg text-muted-foreground mb-6">
           Support causes you care about, one donation at a time.
         </p>
-        <Button asChild size="lg">
+        <Button asChild size="lg" variant="secondary" className="bg-white/10 hover:bg-white/20 text-white">
           <Link href="/scan">
             <QrCode className="mr-2 h-5 w-5" />
             Scan a QR Code
@@ -23,37 +42,27 @@ export default function Home() {
         </Button>
       </section>
 
-      <section>
-        <h2 className="text-2xl font-bold font-headline mb-6">Featured Campaigns</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <Carousel
+        opts={{
+          align: 'center',
+          loop: true,
+        }}
+        className="w-full max-w-sm md:max-w-md z-10"
+      >
+        <CarouselContent>
           {campaigns.map((campaign) => (
-            <Card key={campaign.id} className="flex flex-col hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <div className="aspect-video relative">
-                  <Image
-                    src={campaign.imageUrl}
-                    alt={campaign.title}
-                    fill
-                    data-ai-hint={campaign.imageHint}
-                    className="rounded-t-lg object-cover"
-                  />
-                </div>
-              </CardHeader>
-              <CardContent className="flex flex-col flex-grow">
-                <CardTitle className="text-lg font-headline mb-2">{campaign.title}</CardTitle>
-                <p className="text-muted-foreground text-sm mb-4 flex-grow">
-                  {campaign.description.substring(0, 100)}...
-                </p>
-                <Button asChild variant="secondary" className="mt-auto w-full">
-                  <Link href={`/campaign/${campaign.id}`}>
-                    View Details <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
+            <CarouselItem key={campaign.id}>
+                <CampaignCard 
+                    campaign={campaign}
+                    isFlipped={flippedCard === campaign.id}
+                    onFlip={() => handleFlip(campaign.id)}
+                />
+            </CarouselItem>
           ))}
-        </div>
-      </section>
+        </CarouselContent>
+        <CarouselPrevious className="hidden md:flex text-white hover:text-primary" />
+        <CarouselNext className="hidden md:flex text-white hover:text-primary"/>
+      </Carousel>
     </div>
   );
 }
