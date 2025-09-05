@@ -16,7 +16,7 @@ export default function ScanPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 flex items-center justify-center h-full">
-      <Card className="w-full max-w-md text-center glass-card">
+      <Card className="w-full max-w-md text-center bg-black">
         <CardHeader>
           <CardTitle className="text-2xl font-bold font-headline">Scan to Donate</CardTitle>
           <CardDescription className="font-bold">
@@ -34,7 +34,7 @@ export default function ScanPage() {
             <Button onClick={handleSimulateScan} className="w-full btn-donate-gradient text-white">
               Simulate Scan
             </Button>
-            <Button variant="secondary" className="w-full bg-white/10 hover:bg-white/20 text-white">
+            <Button variant="secondary" className="w-full bg-black/50 hover:bg-black/70 text-white">
               <Upload className="mr-2 h-4 w-4" />
               Upload from Photos
             </Button>

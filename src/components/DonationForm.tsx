@@ -34,8 +34,8 @@ export default function DonationForm({ campaignName }: { campaignName: string })
                 type="button"
                 variant={amount === pa ? 'default' : 'secondary'}
                 className={cn(
-                  'h-14 text-lg font-bold bg-white/10 text-white hover:bg-white/20', 
-                  amount === pa && 'bg-blue-500 hover:bg-blue-600'
+                  'h-14 text-lg font-bold bg-black/50 text-white hover:bg-black/70', 
+                  amount === pa && 'bg-green-600 hover:bg-green-700'
                 )}
                 onClick={() => handlePresetClick(pa)}
               >
@@ -55,7 +55,7 @@ export default function DonationForm({ campaignName }: { campaignName: string })
                 placeholder="Custom amount"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="h-14 pl-8 text-lg bg-white/10 border-white/20 text-white placeholder:text-muted-foreground font-bold"
+                className="h-14 pl-8 text-lg bg-black/50 border-white/20 text-white placeholder:text-muted-foreground font-bold"
                 required
               />
             </div>
@@ -67,7 +67,7 @@ export default function DonationForm({ campaignName }: { campaignName: string })
                 id="donor-name" 
                 name="donorName" 
                 placeholder="Enter your name" 
-                className="h-12 bg-white/10 border-white/20 text-white placeholder:text-muted-foreground font-bold"
+                className="h-12 bg-black/50 border-white/20 text-white placeholder:text-muted-foreground font-bold"
                 defaultValue="Anonymous Giver"
                 required
             />
