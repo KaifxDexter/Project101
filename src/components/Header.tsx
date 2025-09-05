@@ -8,11 +8,11 @@ export default function Header() {
       <div className="container mx-auto flex items-center justify-between h-16 px-4">
         <Link href="/" className="flex items-center gap-2">
           <Leaf className="h-6 w-6 text-primary" />
-          <span className="font-bold text-lg font-headline text-white">GiveGreen</span>
+          <span className="font-bold text-lg font-headline text-white">DoniFY</span>
         </Link>
         <Avatar>
           <AvatarImage src="https://picsum.photos/100/100" data-ai-hint="person" alt="User Avatar" />
-          <AvatarFallback>GG</AvatarFallback>
+          <AvatarFallback>DF</AvatarFallback>
         </Avatar>
       </div>
     </header>

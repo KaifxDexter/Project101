@@ -29,7 +29,7 @@ export default function Home() {
       
       <section className="text-center mb-8 z-10">
         <h1 className="text-4xl font-bold font-headline text-white mb-2">
-          GiveGreen
+          DoniFY
         </h1>
         <p className="text-lg text-muted-foreground mb-6">
           Support causes you care about, one donation at a time.

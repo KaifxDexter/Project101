@@ -6,7 +6,7 @@ import Header from '@/components/Header';
 import BottomNav from '@/components/BottomNav';
 
 export const metadata: Metadata = {
-  title: 'GiveGreen',
+  title: 'DoniFY',
   description: 'A user-friendly fundraising donation app to support various campaigns.',
 };
 
