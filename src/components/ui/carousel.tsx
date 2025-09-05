@@ -76,14 +76,15 @@ const Carousel = React.forwardRef<
       setCanScrollPrev(api.canScrollPrev())
       setCanScrollNext(api.canScrollNext())
 
-      slides.forEach((slide, index) => {
+      const slideNodes = api.slideNodes()
+      slideNodes.forEach((slide, index) => {
         slide.classList.remove('is-selected');
         if (api.selectedScrollSnap() === index) {
           slide.classList.add('is-selected');
         }
       });
 
-    }, [slides])
+    }, [])
 
     const scrollPrev = React.useCallback(() => {
       api?.scrollPrev()
@@ -118,13 +119,10 @@ const Carousel = React.forwardRef<
       if (!api) {
         return
       }
-      const slideNodes = api.slideNodes()
-      setSlides(slideNodes);
       
       onSelect(api)
       api.on("reInit", onSelect)
       api.on("select", onSelect)
-      api.on('slidesInView', onSelect)
 
 
       return () => {
