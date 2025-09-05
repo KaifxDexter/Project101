@@ -42,7 +42,7 @@ export default function Home() {
         <h1 className="text-4xl font-bold font-headline text-white mb-2">
           DoniFY
         </h1>
-        <p className="text-lg text-muted-foreground mb-6">
+        <p className="text-lg text-muted-foreground mb-6 font-bold">
           Support causes you care about, one donation at a time.
         </p>
         <Button asChild size="lg" variant="secondary" className="bg-black/20 hover:bg-black/40 text-white">
@@ -63,7 +63,7 @@ export default function Home() {
       >
         <CarouselContent className="-ml-4">
           {campaigns.map((campaign, index) => (
-            <CarouselItem key={campaign.id} className="basis-full pl-4">
+            <CarouselItem key={campaign.id} className="pl-4">
                 <CampaignCard 
                     campaign={campaign}
                     isFlipped={flippedCard === campaign.id}
