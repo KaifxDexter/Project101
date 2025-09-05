@@ -1,9 +1,12 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { campaigns } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import DonationForm from '@/components/DonationForm';
+import { Button } from '@/components/ui/button';
+import { ArrowLeft } from 'lucide-react';
 
 export default function CampaignPage({ params }: { params: { id: string } }) {
   const campaign = campaigns.find((c) => c.id === params.id);
@@ -16,6 +19,12 @@ export default function CampaignPage({ params }: { params: { id: string } }) {
 
   return (
     <div className="container mx-auto px-4 py-8">
+        <Button asChild variant="ghost" className="mb-4 text-white hover:text-primary">
+            <Link href="/">
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Go Back
+            </Link>
+        </Button>
       <Card className="glass-card">
         <CardHeader className="p-0">
           <div className="aspect-video relative">
