@@ -10,7 +10,7 @@ export const campaigns: Campaign[] = [
     currentAmount: 12000,
     imageUrl: 'https://picsum.photos/600/400',
     imageHint: 'young woman',
-    qrCodeUrl: 'https://storage.googleapis.com/stabl-media/qr-code-85245952.png',
+    qrCodeUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=priya@times',
   },
   {
     id: '2',
@@ -21,7 +21,7 @@ export const campaigns: Campaign[] = [
     currentAmount: 18000,
     imageUrl: 'https://picsum.photos/600/400',
     imageHint: 'male student',
-    qrCodeUrl: 'https://storage.googleapis.com/stabl-media/qr-code-85245952.png',
+    qrCodeUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=arun@times',
   },
   {
     id: '3',
@@ -32,7 +32,7 @@ export const campaigns: Campaign[] = [
     currentAmount: 45000,
     imageUrl: 'https://picsum.photos/600/400',
     imageHint: 'disaster relief',
-    qrCodeUrl: 'https://storage.googleapis.com/stabl-media/qr-code-85245952.png',
+    qrCodeUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=village.relief@times',
   },
   {
     id: '4',
@@ -43,7 +43,7 @@ export const campaigns: Campaign[] = [
     currentAmount: 7500,
     imageUrl: 'https://picsum.photos/600/400',
     imageHint: 'children school',
-    qrCodeUrl: 'https://storage.googleapis.com/stabl-media/qr-code-85245952.png',
+    qrCodeUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=school.water@times',
   },
   {
     id: '5',
@@ -54,7 +54,7 @@ export const campaigns: Campaign[] = [
     currentAmount: 22000,
     imageUrl: 'https://picsum.photos/600/400',
     imageHint: 'animal shelter',
-    qrCodeUrl: 'https://storage.googleapis.com/stabl-media/qr-code-85245952.png',
+    qrCodeUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=animal.shelter@times',
   },
 ];
 
