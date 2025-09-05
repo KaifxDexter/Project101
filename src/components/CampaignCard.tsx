@@ -28,7 +28,7 @@ export function CampaignCard({ campaign }: { campaign: Campaign }) {
       >
         {/* Front of the card */}
         <div className="absolute w-full h-full backface-hidden">
-          <Card className="w-full h-full flex flex-col overflow-hidden bg-black">
+          <Card className="w-full h-full flex flex-col overflow-hidden bg-black campaign-card-border">
             <div className="relative h-48 w-full">
               <Image
                 src={campaign.imageUrl}
@@ -60,7 +60,7 @@ export function CampaignCard({ campaign }: { campaign: Campaign }) {
 
         {/* Back of the card */}
         <div className="absolute w-full h-full backface-hidden rotate-y-180">
-          <Card className="w-full h-full flex flex-col overflow-hidden bg-black">
+          <Card className="w-full h-full flex flex-col overflow-hidden bg-black campaign-card-border">
             <CardContent className="p-6 flex flex-col flex-grow">
               <h3 className="text-lg font-bold mb-2 text-white">{campaign.title}</h3>
               <p className="text-sm text-white flex-grow overflow-y-auto">

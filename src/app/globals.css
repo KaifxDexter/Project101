@@ -128,3 +128,8 @@
     opacity: 0.5;
   }
 }
+
+.campaign-card-border {
+  border: 1px solid transparent;
+  box-shadow: 0 0 10px 2px rgba(255, 215, 0, 0.7);
+}
