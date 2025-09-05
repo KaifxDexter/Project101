@@ -10,7 +10,8 @@ export const campaigns: Campaign[] = [
     currentAmount: 12000,
     imageUrl: 'https://picsum.photos/600/400',
     imageHint: 'young woman',
-    qrCodeUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=priya@times',
+    qrCodeUrl:
+      'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=kaifnabeel125@oksbi',
   },
   {
     id: '2',
@@ -21,7 +22,8 @@ export const campaigns: Campaign[] = [
     currentAmount: 18000,
     imageUrl: 'https://picsum.photos/600/400',
     imageHint: 'male student',
-    qrCodeUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=arun@times',
+    qrCodeUrl:
+      'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=kaifnabeel125@oksbi',
   },
   {
     id: '3',
@@ -32,7 +34,8 @@ export const campaigns: Campaign[] = [
     currentAmount: 45000,
     imageUrl: 'https://picsum.photos/600/400',
     imageHint: 'disaster relief',
-    qrCodeUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=village.relief@times',
+    qrCodeUrl:
+      'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=kaifnabeel125@oksbi',
   },
   {
     id: '4',
@@ -43,7 +46,8 @@ export const campaigns: Campaign[] = [
     currentAmount: 7500,
     imageUrl: 'https://picsum.photos/600/400',
     imageHint: 'children school',
-    qrCodeUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=school.water@times',
+    qrCodeUrl:
+      'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=kaifnabeel125@oksbi',
   },
   {
     id: '5',
@@ -54,7 +58,8 @@ export const campaigns: Campaign[] = [
     currentAmount: 22000,
     imageUrl: 'https://picsum.photos/600/400',
     imageHint: 'animal shelter',
-    qrCodeUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=animal.shelter@times',
+    qrCodeUrl:
+      'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=kaifnabeel125@oksbi',
   },
 ];
 
