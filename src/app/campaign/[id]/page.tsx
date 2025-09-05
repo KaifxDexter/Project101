@@ -25,7 +25,7 @@ export default function CampaignPage({ params }: { params: { id: string } }) {
                 Go Back
             </Link>
         </Button>
-      <Card className="bg-card">
+      <Card className="glass-card">
         <CardHeader className="p-0">
           <div className="aspect-video relative">
             <Image

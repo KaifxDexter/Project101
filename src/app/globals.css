@@ -11,7 +11,7 @@ body {
   :root {
     --background: 120 60% 25%;
     --foreground: 0 0% 100%;
-    --card: 0 0% 0%;
+    --card: 0 0% 100%; /* Will be overridden by glass-card */
     --card-foreground: 0 0% 100%;
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 0 0% 100%;
@@ -39,7 +39,7 @@ body {
   .dark {
     --background: 120 60% 25%;
     --foreground: 0 0% 100%;
-    --card: 0 0% 0%;
+    --card: 0 0% 100%; /* Will be overridden by glass-card */
     --card-foreground: 0 0% 100%;
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 0 0% 100%;
@@ -70,9 +70,10 @@ body {
 }
 
 .glass-card {
-    background: hsl(var(--card));
-    color: hsl(var(--card-foreground));
-    border: 1px solid hsl(var(--border));
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .btn-donate-gradient {

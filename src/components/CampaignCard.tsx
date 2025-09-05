@@ -25,7 +25,7 @@ export default function CampaignCard({ campaign, isFlipped, onFlip }: CampaignCa
         })}
       >
         {/* Card Front */}
-        <div className="absolute w-full h-full backface-hidden overflow-hidden rounded-3xl shadow-2xl shadow-black/30 bg-card">
+        <div className="absolute w-full h-full backface-hidden overflow-hidden rounded-3xl shadow-2xl shadow-black/30 glass-card">
           <div className="relative w-full h-1/2">
             <Image
               src={campaign.imageUrl}
@@ -62,7 +62,7 @@ export default function CampaignCard({ campaign, isFlipped, onFlip }: CampaignCa
         </div>
 
         {/* Card Back */}
-        <div className="absolute w-full h-full backface-hidden rotate-y-180 overflow-hidden rounded-3xl shadow-2xl shadow-black/30 p-6 flex flex-col justify-between bg-card">
+        <div className="absolute w-full h-full backface-hidden rotate-y-180 overflow-hidden rounded-3xl shadow-2xl shadow-black/30 p-6 flex flex-col justify-between glass-card">
             <div className='flex flex-col gap-4'>
                 <h3 className="text-xl font-bold uppercase">{campaign.title}</h3>
                 <h4 className="font-semibold text-primary">The Full Story</h4>

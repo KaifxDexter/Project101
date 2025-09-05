@@ -64,7 +64,7 @@ export default function ThankYouPage({ searchParams }: ThankYouPageProps) {
 
   return (
     <div className="container mx-auto px-4 py-8 flex items-center justify-center h-full">
-      <Card className="w-full max-w-lg text-center shadow-lg bg-card">
+      <Card className="w-full max-w-lg text-center shadow-lg glass-card">
         <CardHeader className="items-center">
             <div className="bg-primary rounded-full p-3 mb-4">
                 <Heart className="h-10 w-10 text-primary-foreground" fill="currentColor"/>
