@@ -17,14 +17,15 @@ export default function CampaignsPage() {
       </h1>
       <Carousel
         opts={{
-          align: 'center',
+          align: 'start',
           loop: true,
+          slidesToScroll: 1,
         }}
         className="w-full max-w-4xl"
       >
         <CarouselContent>
           {campaigns.map((campaign) => (
-            <CarouselItem key={campaign.id} className="md:basis-1/2 lg:basis-1/3">
+            <CarouselItem key={campaign.id} className="md:basis-1/2">
               <div className="p-1">
                 <CampaignCard campaign={campaign} />
               </div>
