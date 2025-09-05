@@ -11,7 +11,7 @@ import { campaigns } from '@/lib/data';
 
 export default function CampaignsPage() {
   return (
-    <div className="min-h-screen w-full gradient-bg flex flex-col items-center justify-center p-4">
+    <div className="min-h-screen w-full gradient-bg flex flex-col items-center justify-center p-4 overflow-hidden">
       <h1 className="text-4xl font-bold text-center mb-8" style={{ color: '#f5f5e0' }}>
         Support a Cause
       </h1>
@@ -19,21 +19,20 @@ export default function CampaignsPage() {
         opts={{
           align: 'start',
           loop: true,
-          slidesToScroll: 1,
         }}
         className="w-full max-w-sm md:max-w-4xl"
       >
-        <CarouselContent>
-          {campaigns.map((campaign) => (
-            <CarouselItem key={campaign.id} className="md:basis-1/2">
+        <CarouselContent className="-ml-1">
+          {campaigns.map((campaign, index) => (
+            <CarouselItem key={campaign.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
               <div className="p-1">
                 <CampaignCard campaign={campaign} />
               </div>
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
+        <CarouselPrevious className="hidden md:flex" />
+        <CarouselNext className="hidden md:flex" />
       </Carousel>
     </div>
   );
