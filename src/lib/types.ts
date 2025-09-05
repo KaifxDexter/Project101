@@ -6,6 +6,7 @@ export interface Campaign {
   currentAmount: number;
   imageUrl: string;
   imageHint: string;
+  qrCodeUrl?: string;
 }
 
 export interface Donation {

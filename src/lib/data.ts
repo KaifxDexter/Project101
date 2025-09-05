@@ -50,6 +50,7 @@ export const campaigns: Campaign[] = [
     currentAmount: 22000,
     imageUrl: 'https://picsum.photos/600/400',
     imageHint: 'animal shelter',
+    qrCodeUrl: 'https://storage.googleapis.com/stabl-media/qr-code-85245952.png',
   },
 ];
 

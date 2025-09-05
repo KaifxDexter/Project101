@@ -61,11 +61,22 @@ export function CampaignCard({ campaign }: { campaign: Campaign }) {
         {/* Back of the card */}
         <div className="absolute w-full h-full backface-hidden rotate-y-180">
           <Card className="w-full h-full flex flex-col overflow-hidden bg-black campaign-card-border">
-            <CardContent className="p-6 flex flex-col flex-grow">
+            <CardContent className="p-6 flex flex-col flex-grow items-center">
               <h3 className="text-lg font-bold mb-2 text-white">{campaign.title}</h3>
-              <p className="text-sm text-white flex-grow overflow-y-auto">
+              <p className="text-sm text-white flex-grow overflow-y-auto mb-4">
                 {campaign.description}
               </p>
+              {campaign.qrCodeUrl && (
+                <div className="flex flex-col items-center">
+                  <Image
+                    src={campaign.qrCodeUrl}
+                    alt="QR Code for donation"
+                    width={200}
+                    height={200}
+                  />
+                  <p className="text-sm text-white mt-2">Scan and donate for cause</p>
+                </div>
+              )}
               <Button className="w-full mt-auto glass-button">
                 <Share2 className="mr-2 h-4 w-4" />
                 Share Campaign
