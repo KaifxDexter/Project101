@@ -85,3 +85,14 @@ body {
 .btn-donate-gradient:hover {
     background-position: right center;
 }
+
+.embla__slide {
+  transform: scale(0.85) translateY(20px);
+  opacity: 0.6;
+}
+.embla__slide.is-selected {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+  z-index: 10;
+  position: relative;
+}

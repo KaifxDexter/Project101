@@ -1,5 +1,6 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import type { CarouselApi } from "@/components/ui/carousel"
 import { campaigns } from '@/lib/data';
 import CampaignCard from '@/components/CampaignCard';
 import {
@@ -16,6 +17,20 @@ import { cn } from '@/lib/utils';
 
 export default function Home() {
   const [flippedCard, setFlippedCard] = useState<string | null>(null);
+  const [api, setApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
+ 
+  useEffect(() => {
+    if (!api) {
+      return
+    }
+ 
+    setCurrent(api.selectedScrollSnap() + 1)
+ 
+    api.on("select", () => {
+      setCurrent(api.selectedScrollSnap() + 1)
+    })
+  }, [api])
 
   const handleFlip = (id: string) => {
     setFlippedCard(flippedCard === id ? null : id);
@@ -43,15 +58,16 @@ export default function Home() {
       </section>
 
       <Carousel
+        setApi={setApi}
         opts={{
           align: 'center',
           loop: true,
         }}
         className="w-full max-w-sm md:max-w-md z-10"
       >
-        <CarouselContent>
-          {campaigns.map((campaign) => (
-            <CarouselItem key={campaign.id}>
+        <CarouselContent className="-ml-0">
+          {campaigns.map((campaign, index) => (
+            <CarouselItem key={campaign.id} className="basis-full pl-0">
                 <CampaignCard 
                     campaign={campaign}
                     isFlipped={flippedCard === campaign.id}
