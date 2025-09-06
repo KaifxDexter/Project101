@@ -10,6 +10,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DialogFooter,
+  DialogClose,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -23,7 +25,7 @@ import {
 } from '@/components/ui/select';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Calendar as CalendarIcon, Edit, LogOut, Plus, Shield, ExternalLink, ArrowLeft } from 'lucide-react';
+import { Calendar as CalendarIcon, Edit, LogOut, Plus, Shield, ExternalLink, ArrowLeft, Upload } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { campaigns } from '@/lib/data';
@@ -32,7 +34,26 @@ import Link from 'next/link';
 
 export default function ProfilePage() {
   const [open, setOpen] = useState(false);
+  const [editProfileOpen, setEditProfileOpen] = useState(false);
   const router = useRouter();
+
+  const [profile, setProfile] = useState({
+    name: 'Mohammad Kaif',
+    role: 'Lead Developer',
+    imageUrl: 'https://lh3.googleusercontent.com/rd-gg/AAHar4d_1SWXjUPX7tP0rMRfHVsX7sFWIOALuvQuFC-OYtBlEN2NX49vcGtk-HA4Gem2mR9YOkbczhztXd2QlwuT4GU1LWETaqu9l_7ZK3FIMEzejimMhC9F8CTzee9a0xEzl8QjaOBzzM3PDGFE2YJtXDQQ9KnRuPENFleX9YVYn7JMfjvEhUOTjqwgKeQU8zqFUvPSJGXL-nAoNJzia8O0wUz4Y1dWWB2s24VPrZIBy1XmDzNo0XMnFSDO33GjCCcGBlVgNYeZtxOOXRKc1E3wDLbctQqKpxZ51b68Wfi-aEi9qojRr3aaRdNQqy2qxR55E0h7D75vasI01huEAAXmmmqVQNnRn9wUCZHgmYGTzC4EiaOWlpCJbU0LG5NKsbkAxTMtoNnrUPALrPyDBGyVVl_iXhNg1_Jyskd3mjBimOGIPRsj84dDUUKzbz3-GvT6l1yVA1C1v_MW-InfLtyGBvXOzSsCwaMkdscC__-N65s_7Qb71e6rwcxpVJ67iQ2uo7lXeNmTEzPQYcWTjGqY2uk5UUjuzs6JF2RXll4khw5j_be-mhomjRBuylZuM9IgVOO09JNepxJx0fXkcdy1RL9sOIctc_LAmIdQAfVXQ7o8m6puImwYtmG-suZm4FF4PeClHIH5CeziRFwxVYEGuUGQPjAQjK8mTza0oPJXRjt8e5adnpEbtf6mWVaovAqA2zn0ZlEkZVzMWW-txJV00I0NhoSJT7SJPeHibX7hj_yQHZqbMFDJDbDd2aBLixu7r5L4boGatNQ2MAg5_r1md8JDrTuCZS6d9-YyYaZEd6Lvya_SlqP-fN4TxUYILvVbFxuNTOW8ZVeAHLia4SzOKo_aaLMG3w73vKeYZ6XsSHjjUjih2v1GgKbfuW5jV1YvP339H5zdYJaVZSNmhVzDn3MH5CyLvxvSyax5PXUEbuoPFerEBJ9rcdRRt0hj8FYM1MjkVjmWFaspYo8PICZzIhUHOd_kdEmpjSxoTcguIohBhf7Mf0A5wOudpLKk6iwijlYfvBruZmJuBqt2kfjbgPaH-NYPc2vHLIBydWzFiIHwDCbqlzfsmQP08SZJ2RURLrHKVIvHr5o8hJUHok9eownPdRW0YpK2RpvHxCE30o3fNcHxj5egpZcepIQOfMXtcOXmwALUS7bblxgj73SAvkl4LJQPVb7to-h-UfXv0g9hHHYFvAayxCtv7NRN-4r8kyequ58L36qO4LwbJlENGBfaVug_mPkF1M5V9271ha9K3JeCCmH39eXR31HiOEbRLDy9vDed-d_RX_SD9g=s1024'
+  });
+
+  const [editForm, setEditForm] = useState(profile);
+
+  const handleProfileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setEditForm({ ...editForm, [e.target.name]: e.target.value });
+  };
+  
+  const handleProfileSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    setProfile(editForm);
+    setEditProfileOpen(false);
+  };
 
   const handleFormSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -74,17 +95,58 @@ export default function ProfilePage() {
             <CardContent className="p-6 flex flex-col items-center text-center">
               <div className="relative mb-4 h-32 w-32">
                 <Image
-                  src="https://lh3.googleusercontent.com/rd-gg/AAHar4d_1SWXjUPX7tP0rMRfHVsX7sFWIOALuvQuFC-OYtBlEN2NX49vcGtk-HA4Gem2mR9YOkbczhztXd2QlwuT4GU1LWETaqu9l_7ZK3FIMEzejimMhC9F8CTzee9a0xEzl8QjaOBzzM3PDGFE2YJtXDQQ9KnRuPENFleX9YVYn7JMfjvEhUOTjqwgKeQU8zqFUvPSJGXL-nAoNJzia8O0wUz4Y1dWWB2s24VPrZIBy1XmDzNo0XMnFSDO33GjCCcGBlVgNYeZtxOOXRKc1E3wDLbctQqKpxZ51b68Wfi-aEi9qojRr3aaRdNQqy2qxR55E0h7D75vasI01huEAAXmmmqVQNnRn9wUCZHgmYGTzC4EiaOWlpCJbU0LG5NKsbkAxTMtoNnrUPALrPyDBGyVVl_iXhNg1_Jyskd3mjBimOGIPRsj84dDUUKzbz3-GvT6l1yVA1C1v_MW-InfLtyGBvXOzSsCwaMkdscC__-N65s_7Qb71e6rwcxpVJ67iQ2uo7lXeNmTEzPQYcWTjGqY2uk5UUjuzs6JF2RXll4khw5j_be-mhomjRBuylZuM9IgVOO09JNepxJx0fXkcdy1RL9sOIctc_LAmIdQAfVXQ7o8m6puImwYtmG-suZm4FF4PeClHIH5CeziRFwxVYEGuUGQPjAQjK8mTza0oPJXRjt8e5adnpEbtf6mWVaovAqA2zn0ZlEkZVzMWW-txJV00I0NhoSJT7SJPeHibX7hj_yQHZqbMFDJDbDd2aBLixu7r5L4boGatNQ2MAg5_r1md8JDrTuCZS6d9-YyYaZEd6Lvya_SlqP-fN4TxUYILvVbFxuNTOW8ZVeAHLia4SzOKo_aaLMG3w73vKeYZ6XsSHjjUjih2v1GgKbfuW5jV1YvP339H5zdYJaVZSNmhVzDn3MH5CyLvxvSyax5PXUEbuoPFerEBJ9rcdRRt0hj8FYM1MjkVjmWFaspYo8PICZzIhUHOd_kdEmpjSxoTcguIohBhf7Mf0A5wOudpLKk6iwijlYfvBruZmJuBqt2kfjbgPaH-NYPc2vHLIBydWzFiIHwDCbqlzfsmQP08SZJ2RURLrHKVIvHr5o8hJUHok9eownPdRW0YpK2RpvHxCE30o3fNcHxj5egpZcepIQOfMXtcOXmwALUS7bblxgj73SAvkl4LJQPVb7to-h-UfXv0g9hHHYFvAayxCtv7NRN-4r8kyequ58L36qO4LwbJlENGBfaVug_mPkF1M5V9271ha9K3JeCCmH39eXR31HiOEbRLDy9vDed-d_RX_SD9g=s1024"
+                  src={profile.imageUrl}
                   alt="Profile Picture"
                   fill
                   className="rounded-full border-4 border-white/20 object-cover"
                   data-ai-hint="profile picture"
                 />
               </div>
-              <h2 className="text-2xl font-bold">Mohammad Kaif</h2>
-              <p className="text-sm text-white/70">Lead Developer</p>
+              <h2 className="text-2xl font-bold">{profile.name}</h2>
+              <p className="text-sm text-white/70">{profile.role}</p>
               <div className="mt-6 w-full space-y-2">
-                <Button variant="ghost" className="w-full justify-start text-left glass-button text-white"><Edit className="mr-2 h-4 w-4" /> Edit Profile</Button>
+                <Dialog open={editProfileOpen} onOpenChange={setEditProfileOpen}>
+                  <DialogTrigger asChild>
+                    <Button variant="ghost" className="w-full justify-start text-left glass-button text-white"><Edit className="mr-2 h-4 w-4" /> Edit Profile</Button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-[525px] glass-card border-white/20 text-white">
+                    <DialogHeader>
+                      <DialogTitle className="text-2xl">Edit Profile</DialogTitle>
+                    </DialogHeader>
+                    <form onSubmit={handleProfileSave}>
+                      <div className="grid gap-4 py-4">
+                        <div className="grid gap-2">
+                          <Label htmlFor="imageUrl">Profile Photo URL</Label>
+                          <div className="flex items-center gap-2">
+                            <Input id="imageUrl" name="imageUrl" value={editForm.imageUrl} onChange={handleProfileChange} className="bg-black/50 border-white/20" />
+                          </div>
+                             <div className="relative mt-4 h-32 w-32 self-center">
+                                <Image
+                                  src={editForm.imageUrl}
+                                  alt="Profile Picture Preview"
+                                  fill
+                                  className="rounded-full border-4 border-white/20 object-cover"
+                                />
+                            </div>
+                        </div>
+                        <div className="grid gap-2">
+                          <Label htmlFor="name">Name</Label>
+                          <Input id="name" name="name" value={editForm.name} onChange={handleProfileChange} className="bg-black/50 border-white/20" />
+                        </div>
+                        <div className="grid gap-2">
+                          <Label htmlFor="role">Designation</Label>
+                          <Input id="role" name="role" value={editForm.role} onChange={handleProfileChange} className="bg-black/50 border-white/20" />
+                        </div>
+                      </div>
+                      <DialogFooter>
+                        <DialogClose asChild>
+                           <Button type="button" variant="secondary" className="glass-button">Cancel</Button>
+                        </DialogClose>
+                        <Button type="submit" className="submit-button-glow">Save Changes</Button>
+                      </DialogFooter>
+                    </form>
+                  </DialogContent>
+                </Dialog>
                 <Button variant="ghost" className="w-full justify-start text-left glass-button text-white"><Shield className="mr-2 h-4 w-4" /> My Campaigns</Button>
                 <Button variant="ghost" className="w-full justify-start text-left glass-button text-white"><LogOut className="mr-2 h-4 w-4" /> Logout</Button>
                  <Link href="/campaigns" passHref>
@@ -207,3 +269,5 @@ export default function ProfilePage() {
     </div>
   );
 }
+
+    
