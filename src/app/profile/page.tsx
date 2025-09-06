@@ -23,7 +23,7 @@ import {
 } from '@/components/ui/select';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Calendar as CalendarIcon, Edit, LogOut, Plus, Shield, ExternalLink } from 'lucide-react';
+import { Calendar as CalendarIcon, Edit, LogOut, Plus, Shield, ExternalLink, ArrowLeft } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { campaigns } from '@/lib/data';
@@ -73,6 +73,7 @@ export default function ProfilePage() {
               <h2 className="text-2xl font-bold">Mohammad Kaif</h2>
               <p className="text-sm text-white/70">Lead Developer</p>
               <div className="mt-6 w-full space-y-2">
+                <Button onClick={() => router.back()} variant="ghost" className="w-full justify-start text-left glass-button text-white"><ArrowLeft className="mr-2 h-4 w-4" /> Go Back</Button>
                 <Button variant="ghost" className="w-full justify-start text-left glass-button text-white"><Edit className="mr-2 h-4 w-4" /> Edit Profile</Button>
                 <Button variant="ghost" className="w-full justify-start text-left glass-button text-white"><Shield className="mr-2 h-4 w-4" /> My Campaigns</Button>
                 <Button variant="ghost" className="w-full justify-start text-left glass-button text-white"><LogOut className="mr-2 h-4 w-4" /> Logout</Button>
