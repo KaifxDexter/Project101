@@ -1,6 +1,6 @@
 
 'use client';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -36,6 +36,7 @@ export default function ProfilePage() {
   const [open, setOpen] = useState(false);
   const [editProfileOpen, setEditProfileOpen] = useState(false);
   const router = useRouter();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [profile, setProfile] = useState({
     name: 'Mohammad Kaif',
@@ -49,6 +50,17 @@ export default function ProfilePage() {
     setEditForm({ ...editForm, [e.target.name]: e.target.value });
   };
   
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const file = e.target.files[0];
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setEditForm({ ...editForm, imageUrl: reader.result as string });
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   const handleProfileSave = (e: React.FormEvent) => {
     e.preventDefault();
     setProfile(editForm);
@@ -122,9 +134,20 @@ export default function ProfilePage() {
                     <form onSubmit={handleProfileSave}>
                       <div className="grid gap-4 py-4">
                         <div className="grid gap-2">
-                          <Label htmlFor="imageUrl">Profile Photo URL</Label>
+                          <Label htmlFor="imageUrl">Profile Photo</Label>
                           <div className="flex items-center gap-2">
-                            <Input id="imageUrl" name="imageUrl" value={editForm.imageUrl} onChange={handleProfileChange} className="bg-black/50 border-white/20" />
+                            <Input id="imageUrl" name="imageUrl" placeholder="Image URL" value={editForm.imageUrl} onChange={handleProfileChange} className="bg-black/50 border-white/20" />
+                            <Button type="button" variant="ghost" className="glass-button" onClick={() => fileInputRef.current?.click()}>
+                              <Upload className="mr-2 h-4 w-4" />
+                              Upload
+                            </Button>
+                            <Input
+                              type="file"
+                              ref={fileInputRef}
+                              onChange={handleImageUpload}
+                              className="hidden"
+                              accept="image/*"
+                            />
                           </div>
                              <div className="relative mt-4 h-32 w-32 self-center">
                                 <Image
@@ -277,4 +300,5 @@ export default function ProfilePage() {
   );
 }
 
+    
     
