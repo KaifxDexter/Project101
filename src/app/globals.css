@@ -88,15 +88,6 @@
   box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
 }
 
-.embla__slide {
-  transition: opacity 0.5s ease-in-out;
-  opacity: 0.5;
-}
-
-.embla__slide.is-selected {
-  opacity: 1;
-}
-
 .campaign-card-border {
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
