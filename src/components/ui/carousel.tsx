@@ -67,7 +67,6 @@ const Carousel = React.forwardRef<
     )
     const [canScrollPrev, setCanScrollPrev] = React.useState(false)
     const [canScrollNext, setCanScrollNext] = React.useState(false)
-    const [slides, setSlides] = React.useState<HTMLElement[]>([])
 
     const onSelect = React.useCallback((api: CarouselApi) => {
       if (!api) {
@@ -75,15 +74,6 @@ const Carousel = React.forwardRef<
       }
       setCanScrollPrev(api.canScrollPrev())
       setCanScrollNext(api.canScrollNext())
-
-      const slideNodes = api.slideNodes()
-      slideNodes.forEach((slide, index) => {
-        slide.classList.remove('is-selected');
-        if (api.selectedScrollSnap() === index) {
-          slide.classList.add('is-selected');
-        }
-      });
-
     }, [])
 
     const scrollPrev = React.useCallback(() => {
@@ -119,11 +109,10 @@ const Carousel = React.forwardRef<
       if (!api) {
         return
       }
-      
+
       onSelect(api)
       api.on("reInit", onSelect)
       api.on("select", onSelect)
-
 
       return () => {
         api?.off("select", onSelect)
@@ -172,7 +161,7 @@ const CarouselContent = React.forwardRef<
         ref={ref}
         className={cn(
           "flex",
-          orientation === "horizontal" ? "-ml-4" : "-mt-4 flex-col",
+          orientation === "horizontal" ? "" : "-mt-4 flex-col",
           className
         )}
         {...props}
@@ -194,7 +183,7 @@ const CarouselItem = React.forwardRef<
       role="group"
       aria-roledescription="slide"
       className={cn(
-        "min-w-0 shrink-0 grow-0 basis-full embla__slide",
+        "min-w-0 shrink-0 grow-0 basis-full",
         orientation === "horizontal" ? "pl-4" : "pt-4",
         className
       )}
