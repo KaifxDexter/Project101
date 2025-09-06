@@ -32,7 +32,7 @@ export const campaigns: Campaign[] = [
       'A recent flood has destroyed homes and livelihoods in a remote village, leaving families displaced and without basic necessities. We are raising funds to provide emergency relief, including food, shelter, and medical supplies, and to help the community rebuild their lives from the ground up.',
     goal: 100000,
     currentAmount: 45000,
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: 'https://sdmntpraustraliaeast.oaiusercontent.com/files/00000000-7b18-61fa-919f-308fa26535a4/raw?se=2025-09-06T14%3A25%3A46Z&sp=r&sv=2024-08-04&sr=b&scid=887f7665-c764-5d81-826b-cfae97575c93&skoid=b7fc319f-b93c-4fac-ba5f-14fdc3f9209f&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-09-05T19%3A44%3A40Z&ske=2025-09-06T19%3A44%3A40Z&sks=b&skv=2024-08-04&sig=IZ9JNld/KvydO1R8GiEim7yvqUbqepo6BGQM1WclBQo%3D',
     imageHint: 'disaster relief',
     qrCodeUrl:
       'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=kaifnabeel125@oksbi',
