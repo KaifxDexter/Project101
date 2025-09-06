@@ -146,7 +146,7 @@ export default function ProfilePage() {
               </div>
               <h2 className="text-2xl font-bold">{profile.name}</h2>
               <p className="text-sm text-white/70">{profile.role}</p>
-              <div className="mt-6 w-full space-y-2">
+              <div className="mt-6 w-full flex flex-col space-y-2">
                 <Dialog open={editProfileOpen} onOpenChange={setEditProfileOpen}>
                   <DialogTrigger asChild>
                     <Button variant="ghost" className="w-full justify-start text-left glass-button text-white" onClick={handleOpenEditDialog}><Edit className="mr-2 h-4 w-4" /> Edit Profile</Button>
@@ -208,8 +208,9 @@ export default function ProfilePage() {
                   <Button variant="ghost" className="w-full justify-start text-left glass-button text-white"><History className="mr-2 h-4 w-4" /> Donation History</Button>
                 </Link>
                 <Button variant="ghost" className="w-full justify-start text-left glass-button text-white"><LogOut className="mr-2 h-4 w-4" /> Logout</Button>
+                <div className="border-t border-white/10 my-2"></div>
                  <Link href="/campaigns" passHref>
-                  <Button variant="ghost" className="w-full justify-start text-left glass-button text-white mt-4"><ExternalLink className="mr-2 h-4 w-4" /> View Campaigns</Button>
+                  <Button variant="ghost" className="w-full justify-start text-left glass-button text-white"><ExternalLink className="mr-2 h-4 w-4" /> View Campaigns</Button>
                  </Link>
               </div>
             </CardContent>
