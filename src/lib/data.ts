@@ -1,3 +1,4 @@
+
 import type { Campaign, Donation } from './types';
 
 export const campaigns: Campaign[] = [
@@ -8,7 +9,7 @@ export const campaigns: Campaign[] = [
       "Priya, a vibrant 24-year-old, has been diagnosed with a rare autoimmune disorder that requires immediate and intensive treatment. Her family has exhausted their savings, and they need our help to cover the mounting medical bills. Your donation can give Priya a fighting chance at a healthy life.",
     goal: 50000,
     currentAmount: 12000,
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: 'https://sdmntpraustraliaeast.oaiusercontent.com/files/00000000-c2d8-61fa-a3de-306097711398/raw?se=2025-09-06T14%3A34%3A40Z&sp=r&sv=2024-08-04&sr=b&scid=b40691b6-5d03-5b2c-bcfa-d6594ac1ff14&skoid=b7fc319f-b93c-4fac-ba5f-14fdc3f9209f&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-09-06T01%3A40%3A19Z&ske=2025-09-07T01%3A40%3A19Z&sks=b&skv=2024-08-04&sig=SMzysf4UblLtqedbh3vJdx2k8idCsS7KePekloOhOj0%3D',
     imageHint: 'young woman',
     qrCodeUrl:
       'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=kaifnabeel125@oksbi',
