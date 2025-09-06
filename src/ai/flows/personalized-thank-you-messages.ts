@@ -3,25 +3,10 @@
  * @fileOverview Flow to generate personalized thank you messages for donors.
  * 
  * - generatePersonalizedThankYou - A function that creates a custom thank you message.
- * - ThankYouInput - The input type for the thank you generation.
- * - ThankYouOutput - The return type for the thank you generation.
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'zod';
-
-export const ThankYouInputSchema = z.object({
-  donorName: z.string().describe('The name of the person who donated.'),
-  donationAmount: z.number().describe('The amount of money donated.'),
-  campaignName: z.string().describe('The name of the campaign that was donated to.'),
-});
-export type ThankYouInput = z.infer<typeof ThankYouInputSchema>;
-
-export const ThankYouOutputSchema = z.object({
-  thankYouMessage: z.string().describe('The personalized thank you message for the donor.'),
-});
-export type ThankYouOutput = z.infer<typeof ThankYouOutputSchema>;
-
+import { ThankYouInput, ThankYouInputSchema, ThankYouOutput, ThankYouOutputSchema } from '@/lib/types';
 
 const thankYouPrompt = ai.definePrompt({
     name: 'thankYouPrompt',
