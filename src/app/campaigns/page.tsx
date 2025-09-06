@@ -25,9 +25,12 @@ export default function CampaignsPage() {
           <Home className="h-6 w-6" />
         </Button>
       </Link>
-      <h1 className="text-4xl font-bold text-center mb-8" style={{ color: '#f5f5e0' }}>
+      <h1 className="text-4xl font-bold text-center mb-2" style={{ color: '#f5f5e0' }}>
         Support a Cause
       </h1>
+      <p className="text-sm text-center mb-8" style={{ color: '#f5f5e0' }}>
+        Project by Mohammad Kaif
+      </p>
       <Carousel
         opts={{
           align: 'start',
