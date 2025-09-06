@@ -20,8 +20,7 @@ export const campaigns: Campaign[] = [
       "Arun is a brilliant student from a low-income family who has earned a spot at a prestigious university. However, without financial assistance, he won't be able to afford the tuition and living expenses. Let's come together to help Arun pursue his dream and build a brighter future for himself and his community.",
     goal: 25000,
     currentAmount: 18000,
-    imageUrl:
-      'https://storage.googleapis.com/aifirebase/images/E-learning-and-modern-education-concept-on-a-digital-screen-and-a-blackboard-in-a-classroom-1721759609075.jpeg',
+    imageUrl: 'https://picsum.photos/600/400',
     imageHint: 'male student',
     qrCodeUrl:
       'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=kaifnabeel125@oksbi',
