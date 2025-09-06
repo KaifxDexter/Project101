@@ -33,6 +33,12 @@ const nextConfig: NextConfig = {
         hostname: 'api.qrserver.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'sdmntpraustraliaeast.oaiusercontent.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
