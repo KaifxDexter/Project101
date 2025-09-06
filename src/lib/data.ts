@@ -45,8 +45,8 @@ export const campaigns: Campaign[] = [
       'Students at a rural school are falling ill due to contaminated water sources. We aim to install a water purification system that will provide safe and clean drinking water for hundreds of children, improving their health and allowing them to focus on their education.',
     goal: 15000,
     currentAmount: 7500,
-    imageUrl: 'https://picsum.photos/600/400',
-    imageHint: 'children school',
+    imageUrl: 'https://sdmntpraustraliaeast.oaiusercontent.com/files/00000000-495c-61fa-a72d-59394c29f6ea/raw?se=2025-09-06T14%3A36%3A44Z&sp=r&sv=2024-08-04&sr=b&scid=54afd5e1-3795-5f4a-8829-4befc2e94c26&skoid=b7fc319f-b93c-4fac-ba5f-14fdc3f9209f&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-09-06T08%3A21%3A13Z&ske=2025-09-07T08%3A21%3A13Z&sks=b&skv=2024-08-04&sig=IVzqJE63y4EuSP8jIFQeTVaRy7MiQNjYsfwYuNHk088%3D',
+    imageHint: 'children school water',
     qrCodeUrl:
       'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=kaifnabeel125@oksbi',
   },
