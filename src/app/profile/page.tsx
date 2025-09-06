@@ -63,7 +63,7 @@ export default function ProfilePage() {
             <CardContent className="p-6 flex flex-col items-center text-center">
               <div className="relative mb-4">
                 <Image
-                  src="https://picsum.photos/128/128"
+                  src="https://lh3.googleusercontent.com/gg/AAHar4emOC8RLW-Br0OKX7huLVtZ406P1meYHOySFS_DCneV95DwHseDKxZyMiwV5NGhOlGIAAJVcN1E8SZGQEM7i2mGwOrZFPoqe8GZ9py1wvs_x9CCw2O2dPfkhRLoPSAH7IjDiPlbAid9lCBT5_pe7c66sY5A5GiRLXM4aSe5N1GCdLnOOlz5L4r6ddia6p6qXpYYiGZHUIgvW8cCDvyW9kqZlWpTRg5N4Mey2zaKXILnPEj3A4_7jCcv5mTsncJHI7XuaX7xhEMZaeV7pJguK0YuH15xwzDQVF0YTnm-RdvZzfgqO7cb-xibbAK838KwuUtOyXkj6VXOflx_rfYDC9w=s1024"
                   alt="Profile Picture"
                   width={128}
                   height={128}
