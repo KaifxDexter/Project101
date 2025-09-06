@@ -7,12 +7,23 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import { CampaignCard } from '@/components/CampaignCard';
-import { campaigns } from '@/lib/data';
+import { campaigns as defaultCampaigns } from '@/lib/data';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Home, User } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import type { Campaign } from '@/lib/types';
 
 export default function CampaignsPage() {
+  const [campaigns, setCampaigns] = useState<Campaign[]>(defaultCampaigns);
+
+  useEffect(() => {
+    const storedCampaigns = localStorage.getItem('campaigns');
+    if (storedCampaigns) {
+      setCampaigns(JSON.parse(storedCampaigns));
+    }
+  }, []);
+
   return (
     <div className="min-h-screen w-full gradient-bg flex flex-col items-center justify-center p-4 overflow-hidden relative">
       <div className="absolute top-8 left-8 flex gap-2">

@@ -28,7 +28,8 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Calendar as CalendarIcon, Edit, LogOut, Plus, Shield, ExternalLink, ArrowLeft, Upload } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
-import { campaigns } from '@/lib/data';
+import { campaigns as defaultCampaigns } from '@/lib/data';
+import type { Campaign } from '@/lib/types';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
@@ -45,11 +46,18 @@ export default function ProfilePage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [profile, setProfile] = useState(defaultProfile);
+  const [campaigns, setCampaigns] = useState<Campaign[]>(defaultCampaigns);
 
   useEffect(() => {
     const savedProfile = localStorage.getItem('userProfile');
     if (savedProfile) {
       setProfile(JSON.parse(savedProfile));
+    }
+    const savedCampaigns = localStorage.getItem('campaigns');
+    if (savedCampaigns) {
+      setCampaigns(JSON.parse(savedCampaigns));
+    } else {
+      localStorage.setItem('campaigns', JSON.stringify(defaultCampaigns));
     }
   }, []);
 
@@ -85,7 +93,7 @@ export default function ProfilePage() {
   const handleFormSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
-    const newCampaign = {
+    const newCampaign: Campaign = {
       id: String(campaigns.length + 1),
       title: formData.get('title') as string,
       description: formData.get('description') as string,
@@ -93,9 +101,16 @@ export default function ProfilePage() {
       imageHint: 'campaign image',
       goal: Number(formData.get('goal')),
       currentAmount: 0,
-      qrCodeUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=kaifnabeel125@oksbi'
+      qrCodeUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=kaifnabeel125@oksbi',
+      category: formData.get('category') as string,
+      startDate: startDate ? format(startDate, 'yyyy-MM-dd') : undefined,
+      endDate: endDate ? format(endDate, 'yyyy-MM-dd') : undefined,
     };
-    campaigns.push(newCampaign);
+    
+    const updatedCampaigns = [...campaigns, newCampaign];
+    setCampaigns(updatedCampaigns);
+    localStorage.setItem('campaigns', JSON.stringify(updatedCampaigns));
+
     setOpen(false);
     router.push('/campaigns');
   };
