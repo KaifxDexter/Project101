@@ -10,21 +10,33 @@ import { CampaignCard } from '@/components/CampaignCard';
 import { campaigns } from '@/lib/data';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Home } from 'lucide-react';
+import { Home, User } from 'lucide-react';
 
 export default function CampaignsPage() {
   return (
     <div className="min-h-screen w-full gradient-bg flex flex-col items-center justify-center p-4 overflow-hidden relative">
-      <Link href="/" passHref>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="absolute top-8 left-8 glass-button"
-          style={{ color: '#f5f5e0' }}
-        >
-          <Home className="h-6 w-6" />
-        </Button>
-      </Link>
+      <div className="absolute top-8 left-8 flex gap-2">
+        <Link href="/" passHref>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="glass-button"
+            style={{ color: '#f5f5e0' }}
+          >
+            <Home className="h-6 w-6" />
+          </Button>
+        </Link>
+        <Link href="/profile" passHref>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="glass-button"
+            style={{ color: '#f5f5e0' }}
+          >
+            <User className="h-6 w-6" />
+          </Button>
+        </Link>
+      </div>
       <h1 className="text-4xl font-bold text-center mb-2" style={{ color: '#f5f5e0' }}>
         Support a Cause
       </h1>

@@ -81,8 +81,11 @@
 }
 
 .glass-card {
-  background: rgba(0, 0, 0, 1);
+  background: rgba(10, 10, 20, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
 }
 
 .embla__slide {
@@ -131,4 +134,14 @@
 
 .campaign-card-border {
   border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.submit-button-glow {
+  background: linear-gradient(90deg, #ff00c1, #9600ff);
+  box-shadow: 0 0 20px #ff00c1, 0 0 40px #9600ff;
+  transition: all 0.3s ease-in-out;
+}
+.submit-button-glow:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px #ff00c1, 0 0 60px #9600ff;
 }

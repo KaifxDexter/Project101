@@ -7,6 +7,9 @@ export interface Campaign {
   imageUrl: string;
   imageHint: string;
   qrCodeUrl?: string;
+  category?: string;
+  startDate?: string;
+  endDate?: string;
 }
 
 export interface Donation {
