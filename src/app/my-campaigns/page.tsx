@@ -1,4 +1,5 @@
 
+
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
@@ -228,12 +229,14 @@ export default function MyCampaignsPage() {
                     />
                   </div>
                 <div className="relative mt-4 h-48 w-full">
-                  <Image
-                    src={editingCampaign.imageUrl}
-                    alt="Campaign poster preview"
-                    fill
-                    className="object-cover rounded-md border-2 border-white/20"
-                  />
+                  {editingCampaign.imageUrl && (
+                    <Image
+                      src={editingCampaign.imageUrl}
+                      alt="Campaign poster preview"
+                      fill
+                      className="object-cover rounded-md border-2 border-white/20"
+                    />
+                  )}
                 </div>
               </div>
               <DialogFooter>
@@ -249,5 +252,3 @@ export default function MyCampaignsPage() {
     </div>
   );
 }
-
-    
