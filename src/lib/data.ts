@@ -57,7 +57,7 @@ export const campaigns: Campaign[] = [
       'A beloved local animal shelter is on the brink of closure due to a lack of funding. Your contribution will help provide food, medical care, and a safe haven for dozens of abandoned and rescued animals, giving them a second chance at finding a loving home.',
     goal: 30000,
     currentAmount: 22000,
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: 'https://sdmntpraustraliaeast.oaiusercontent.com/files/00000000-e158-61fa-a959-b0a7e9caac58/raw?se=2025-09-06T14%3A39%3A34Z&sp=r&sv=2024-08-04&sr=b&scid=1e7c4359-117a-5d75-a753-a0a77f432816&skoid=b7fc319f-b93c-4fac-ba5f-14fdc3f9209f&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-09-05T18%3A03%3A20Z&ske=2025-09-06T18%3A03%3A20Z&sks=b&skv=2024-08-04&sig=W/BOfk9n1L2nQWiJzpnm/H1A4NT7/%2BvQ7j%2BVCZXXLLM%3D',
     imageHint: 'animal shelter',
     qrCodeUrl:
       'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=kaifnabeel125@oksbi',
