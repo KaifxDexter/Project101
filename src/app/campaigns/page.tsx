@@ -25,31 +25,33 @@ export default function CampaignsPage() {
   }, []);
 
   return (
-    <div className="min-h-screen w-full gradient-bg flex flex-col items-center justify-center p-4 relative">
-      <div className="absolute top-4 left-4 md:top-8 md:left-8 flex gap-2">
-        <Link href="/" passHref>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="glass-button"
-            style={{ color: '#f5f5e0' }}
-          >
-            <Home className="h-6 w-6" />
-          </Button>
-        </Link>
-        <Link href="/profile" passHref>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="glass-button"
-            style={{ color: '#f5f5e0' }}
-          >
-            <User className="h-6 w-6" />
-          </Button>
-        </Link>
-      </div>
-
-      <div className="flex flex-col items-center w-full pt-16 md:pt-0">
+    <div className="min-h-screen w-full gradient-bg flex flex-col items-center p-4">
+      <header className="w-full flex justify-start items-center absolute top-4 left-4 md:top-8 md:left-8">
+        <div className="flex gap-2">
+            <Link href="/" passHref>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="glass-button"
+                style={{ color: '#f5f5e0' }}
+              >
+                <Home className="h-6 w-6" />
+              </Button>
+            </Link>
+            <Link href="/profile" passHref>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="glass-button"
+                style={{ color: '#f5f5e0' }}
+              >
+                <User className="h-6 w-6" />
+              </Button>
+            </Link>
+        </div>
+      </header>
+      
+      <main className="flex flex-col items-center w-full justify-center flex-grow pt-20 md:pt-0">
         <h1 className="text-4xl font-bold text-center mb-2" style={{ color: '#f5f5e0' }}>
           Support a Cause
         </h1>
@@ -61,7 +63,7 @@ export default function CampaignsPage() {
             align: 'start',
             loop: true,
           }}
-          className="w-full max-w-sm md:max-w-4xl"
+          className="w-full max-w-xs sm:max-w-xl md:max-w-4xl lg:max-w-6xl"
         >
           <CarouselContent>
             {campaigns.map((campaign) => (
@@ -75,7 +77,7 @@ export default function CampaignsPage() {
           <CarouselPrevious className="hidden md:flex" />
           <CarouselNext className="hidden md:flex" />
         </Carousel>
-      </div>
+      </main>
     </div>
   );
 }
