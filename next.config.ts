@@ -39,6 +39,12 @@ const nextConfig: NextConfig = {
         hostname: 'sdmntpraustraliaeast.oaiusercontent.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'sdmntprukwest.oaiusercontent.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },

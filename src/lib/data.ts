@@ -20,7 +20,7 @@ export const campaigns: Campaign[] = [
       "Arun is a brilliant student from a low-income family who has earned a spot at a prestigious university. However, without financial assistance, he won't be able to afford the tuition and living expenses. Let's come together to help Arun pursue his dream and build a brighter future for himself and his community.",
     goal: 25000,
     currentAmount: 18000,
-    imageUrl: 'https://sdmntpraustraliaeast.oaiusercontent.com/files/00000000-7b18-61fa-919f-308fa26535a4/raw?se=2025-09-06T14%3A25%3A46Z&sp=r&sv=2024-08-04&sr=b&scid=887f7665-c764-5d81-826b-cfae97575c93&skoid=b7fc319f-b93c-4fac-ba5f-14fdc3f9209f&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-09-05T19%3A44%3A40Z&ske=2025-09-06T19%3A44%3A40Z&sks=b&skv=2024-08-04&sig=IZ9JNld/KvydO1R8GiEim7yvqUbqepo6BGQM1WclBQo%3D',
+    imageUrl: 'https://sdmntprukwest.oaiusercontent.com/files/00000000-4624-6243-ba3b-61253c3e5f59/raw?se=2025-09-06T14%3A28%3A59Z&sp=r&sv=2024-08-04&sr=b&scid=67575489-9fa1-5a20-86cb-c0bbe97732c9&skoid=b7fc319f-b93c-4fac-ba5f-14fdc3f9209f&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-09-06T01%3A05%3A39Z&ske=2025-09-07T01%3A05%3A39Z&sks=b&skv=2024-08-04&sig=nGpGJ0Dx0rl7%2Bih0WF55tPgLx17ZoKaGfGSOXZeysJo%3D',
     imageHint: 'male student classroom',
     qrCodeUrl:
       'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=kaifnabeel125@oksbi',
