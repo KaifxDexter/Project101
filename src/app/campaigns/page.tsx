@@ -65,12 +65,10 @@ export default function CampaignsPage() {
           }}
           className="w-full max-w-xs sm:max-w-xl md:max-w-4xl lg:max-w-6xl"
         >
-          <CarouselContent>
+          <CarouselContent className="-ml-2">
             {campaigns.map((campaign) => (
-              <CarouselItem key={campaign.id} className="basis-full md:basis-1/2 lg:basis-1/3">
-                <div className="p-1">
-                  <CampaignCard campaign={campaign} />
-                </div>
+              <CarouselItem key={campaign.id} className="basis-full md:basis-1/2 lg:basis-1/3 pl-2">
+                <CampaignCard campaign={campaign} />
               </CarouselItem>
             ))}
           </CarouselContent>
