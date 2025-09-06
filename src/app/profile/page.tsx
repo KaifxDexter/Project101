@@ -56,8 +56,19 @@ export default function ProfilePage() {
   const [endDate, setEndDate] = useState<Date | undefined>();
 
   return (
-    <div className="min-h-screen w-full gradient-bg p-4 md:p-8 text-white">
-      <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div className="min-h-screen w-full gradient-bg p-4 md:p-8 text-white relative">
+      <div className="absolute top-8 left-8 flex gap-2">
+          <Button
+            onClick={() => router.back()}
+            variant="ghost"
+            size="icon"
+            className="glass-button"
+            style={{ color: '#f5f5e0' }}
+          >
+            <ArrowLeft className="h-6 w-6" />
+          </Button>
+      </div>
+      <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 pt-16">
         <div className="md:col-span-1">
           <Card className="glass-card">
             <CardContent className="p-6 flex flex-col items-center text-center">
@@ -73,7 +84,6 @@ export default function ProfilePage() {
               <h2 className="text-2xl font-bold">Mohammad Kaif</h2>
               <p className="text-sm text-white/70">Lead Developer</p>
               <div className="mt-6 w-full space-y-2">
-                <Button onClick={() => router.back()} variant="ghost" className="w-full justify-start text-left glass-button text-white"><ArrowLeft className="mr-2 h-4 w-4" /> Go Back</Button>
                 <Button variant="ghost" className="w-full justify-start text-left glass-button text-white"><Edit className="mr-2 h-4 w-4" /> Edit Profile</Button>
                 <Button variant="ghost" className="w-full justify-start text-left glass-button text-white"><Shield className="mr-2 h-4 w-4" /> My Campaigns</Button>
                 <Button variant="ghost" className="w-full justify-start text-left glass-button text-white"><LogOut className="mr-2 h-4 w-4" /> Logout</Button>
