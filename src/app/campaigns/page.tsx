@@ -25,8 +25,8 @@ export default function CampaignsPage() {
   }, []);
 
   return (
-    <div className="min-h-screen w-full gradient-bg flex flex-col items-center justify-center p-4 overflow-hidden relative">
-      <div className="absolute top-8 left-8 flex gap-2">
+    <div className="min-h-screen w-full gradient-bg flex flex-col items-center justify-center p-4 relative">
+      <div className="absolute top-4 left-4 md:top-8 md:left-8 flex gap-2">
         <Link href="/" passHref>
           <Button
             variant="ghost"
@@ -48,31 +48,34 @@ export default function CampaignsPage() {
           </Button>
         </Link>
       </div>
-      <h1 className="text-4xl font-bold text-center mb-2" style={{ color: '#f5f5e0' }}>
-        Support a Cause
-      </h1>
-      <p className="text-sm text-center mb-8" style={{ color: '#f5f5e0' }}>
-        Project by Mohammad Kaif
-      </p>
-      <Carousel
-        opts={{
-          align: 'start',
-          loop: true,
-        }}
-        className="w-full max-w-sm md:max-w-4xl"
-      >
-        <CarouselContent className="-ml-1">
-          {campaigns.map((campaign, index) => (
-            <CarouselItem key={campaign.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
-              <div className="p-1">
-                <CampaignCard campaign={campaign} />
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious className="hidden md:flex" />
-        <CarouselNext className="hidden md:flex" />
-      </Carousel>
+
+      <div className="flex flex-col items-center w-full pt-16 md:pt-0">
+        <h1 className="text-4xl font-bold text-center mb-2" style={{ color: '#f5f5e0' }}>
+          Support a Cause
+        </h1>
+        <p className="text-sm text-center mb-8" style={{ color: '#f5f5e0' }}>
+          Project by Mohammad Kaif
+        </p>
+        <Carousel
+          opts={{
+            align: 'start',
+            loop: true,
+          }}
+          className="w-full max-w-sm md:max-w-4xl"
+        >
+          <CarouselContent className="-ml-4">
+            {campaigns.map((campaign) => (
+              <CarouselItem key={campaign.id} className="pl-4 basis-full md:basis-1/2 lg:basis-1/3">
+                <div className="p-1">
+                  <CampaignCard campaign={campaign} />
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="hidden md:flex" />
+          <CarouselNext className="hidden md:flex" />
+        </Carousel>
+      </div>
     </div>
   );
 }
