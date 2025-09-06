@@ -1,6 +1,6 @@
 
 'use client';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -32,17 +32,26 @@ import { campaigns } from '@/lib/data';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
+const defaultProfile = {
+  name: 'Mohammad Kaif',
+  role: 'Lead Developer',
+  imageUrl: 'https://lh3.googleusercontent.com/rd-gg/AAHar4d_1SWXjUPX7tP0rMRfHVsX7sFWIOALuvQuFC-OYtBlEN2NX49vcGtk-HA4Gem2mR9YOkbczhztXd2QlwuT4GU1LWETaqu9l_7ZK3FIMEzejimMhC9F8CTzee9a0xEzl8QjaOBzzM3PDGFE2YJtXDQQ9KnRuPENFleX9YVYn7JMfjvEhUOTjqwgKeQU8zqFUvPSJGXL-nAoNJzia8O0wUz4Y1dWWB2s24VPrZIBy1XmDzNo0XMnFSDO33GjCCcGBlVgNYeZtxOOXRKc1E3wDLbctQqKpxZ51b68Wfi-aEi9qojRr3aaRdNQqy2qxR55E0h7D75vasI01huEAAXmmmqVQNnRn9wUCZHgmYGTzC4EiaOWlpCJbU0LG5NKsbkAxTMtoNnrUPALrPyDBGyVVl_iXhNg1_Jyskd3mjBimOGIPRsj84dDUUKzbz3-GvT6l1yVA1C1v_MW-InfLtyGBvXOzSsCwaMkdscC__-N65s_7Qb71e6rwcxpVJ67iQ2uo7lXeNmTEzPQYcWTjGqY2uk5UUjuzs6JF2RXll4khw5j_be-mhomjRBuylZuM9IgVOO09JNepxJx0fXkcdyRL9sOIctc_LAmIdQAfVXQ7o8m6puImwYtmG-suZm4FF4PeClHIH5CeziRFwxVYEGuUGQPjAQjK8mTza0oPJXRjt8e5adnpEbtf6mWVaovAqA2zn0ZlEkZVzMWW-txJV00I0NhoSJT7SJPeHibX7hj_yQHZqbMFDJDbDd2aBLixu7r5L4boGatNQ2MAg5_r1md8JDrTuCZS6d9-YyYaZEd6Lvya_SlqP-fN4TxUYILvVbFxuNTOW8ZVeAHLia4SzOKo_aaLMG3w73vKeYZ6XsSHjjUjih2v1GgKbfuW5jV1YvP339H5zdYJaVZSNmhVzDn3MH5CyLvxvSyax5PXUEbuoPFerEBJ9rcdRRt0hj8FYM1MjkVjmWFaspYo8PICZzIhUHOd_kdEmpjSxoTcguIohBhf7Mf0A5wOudpLKk6iwijlYfvBruZmJuBqt2kfjbgPaH-NYPc2vHLIBydWzFiIHwDCbqlzfsmQP08SZJ2RURLrHKVIvHr5o8hJUHok9eownPdRW0YpK2RpvHxCE30o3fNcHxj5egpZcepIQOfMXtcOXmwALUS7bblxgj73SAvkl4LJQPVb7to-h-UfXv0g9hHHYFvAayxCtv7NRN-4r8kyequ58L36qO4LwbJlENGBfaVug_mPkF1M5V9271ha9K3JeCCmH39eXR31HiOEbRLDy9vDed-d_RX_SD9g=s1024'
+};
+
 export default function ProfilePage() {
   const [open, setOpen] = useState(false);
   const [editProfileOpen, setEditProfileOpen] = useState(false);
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const [profile, setProfile] = useState({
-    name: 'Mohammad Kaif',
-    role: 'Lead Developer',
-    imageUrl: 'https://lh3.googleusercontent.com/rd-gg/AAHar4d_1SWXjUPX7tP0rMRfHVsX7sFWIOALuvQuFC-OYtBlEN2NX49vcGtk-HA4Gem2mR9YOkbczhztXd2QlwuT4GU1LWETaqu9l_7ZK3FIMEzejimMhC9F8CTzee9a0xEzl8QjaOBzzM3PDGFE2YJtXDQQ9KnRuPENFleX9YVYn7JMfjvEhUOTjqwgKeQU8zqFUvPSJGXL-nAoNJzia8O0wUz4Y1dWWB2s24VPrZIBy1XmDzNo0XMnFSDO33GjCCcGBlVgNYeZtxOOXRKc1E3wDLbctQqKpxZ51b68Wfi-aEi9qojRr3aaRdNQqy2qxR55E0h7D75vasI01huEAAXmmmqVQNnRn9wUCZHgmYGTzC4EiaOWlpCJbU0LG5NKsbkAxTMtoNnrUPALrPyDBGyVVl_iXhNg1_Jyskd3mjBimOGIPRsj84dDUUKzbz3-GvT6l1yVA1C1v_MW-InfLtyGBvXOzSsCwaMkdscC__-N65s_7Qb71e6rwcxpVJ67iQ2uo7lXeNmTEzPQYcWTjGqY2uk5UUjuzs6JF2RXll4khw5j_be-mhomjRBuylZuM9IgVOO09JNepxJx0fXkcdy1RL9sOIctc_LAmIdQAfVXQ7o8m6puImwYtmG-suZm4FF4PeClHIH5CeziRFwxVYEGuUGQPjAQjK8mTza0oPJXRjt8e5adnpEbtf6mWVaovAqA2zn0ZlEkZVzMWW-txJV00I0NhoSJT7SJPeHibX7hj_yQHZqbMFDJDbDd2aBLixu7r5L4boGatNQ2MAg5_r1md8JDrTuCZS6d9-YyYaZEd6Lvya-SlqP-fN4TxUYILvVbFxuNTOW8ZVeAHLia4SzOKo_aaLMG3w73vKeYZ6XsSHjjUjih2v1GgKbfuW5jV1YvP339H5zdYJaVZSNmhVzDn3MH5CyLvxvSyax5PXUEbuoPFerEBJ9rcdRRt0hj8FYM1MjkVjmWFaspYo8PICZzIhUHOd_kdEmpjSxoTcguIohBhf7Mf0A5wOudpLKk6iwijlYfvBruZmJuBqt2kfjbgPaH-NYPc2vHLIBydWzFiIHwDCbqlzfsmQP08SZJ2RURLrHKVIvHr5o8hJUHok9eownPdRW0YpK2RpvHxCE30o3fNcHxj5egpZcepIQOfMXtcOXmwALUS7bblxgj73SAvkl4LJQPVb7to-h-UfXv0g9hHHYFvAayxCtv7NRN-4r8kyequ58L36qO4LwbJlENGBfaVug_mPkF1M5V9271ha9K3JeCCmH39eXR31HiOEbRLDy9vDed-d_RX_SD9g=s1024'
-  });
+  const [profile, setProfile] = useState(defaultProfile);
+
+  useEffect(() => {
+    const savedProfile = localStorage.getItem('userProfile');
+    if (savedProfile) {
+      setProfile(JSON.parse(savedProfile));
+    }
+  }, []);
 
   const [editForm, setEditForm] = useState(profile);
 
@@ -64,6 +73,7 @@ export default function ProfilePage() {
   const handleProfileSave = (e: React.FormEvent) => {
     e.preventDefault();
     setProfile(editForm);
+    localStorage.setItem('userProfile', JSON.stringify(editForm));
     setEditProfileOpen(false);
   };
   
@@ -299,6 +309,3 @@ export default function ProfilePage() {
     </div>
   );
 }
-
-    
-    
