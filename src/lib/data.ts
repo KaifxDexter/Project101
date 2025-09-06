@@ -54,7 +54,7 @@ export const campaigns: Campaign[] = [
     id: '5',
     title: 'Old Age Home',
     description:
-      'A beloved local animal shelter is on the brink of closure due to a lack of funding. Your contribution will help provide food, medical care, and a safe haven for dozens of abandoned and rescued animals, giving them a second chance at finding a loving home.',
+      "Support our elderly citizens by contributing to our Old Age Home. Your donation will help provide comfortable living, medical care, and a community for those in their golden years, ensuring they live with dignity and respect.",
     goal: 30000,
     currentAmount: 22000,
     imageUrl: 'https://sdmntprnorthcentralus.oaiusercontent.com/files/00000000-56e0-622f-a006-ff8e862af33a/raw?se=2025-09-06T15%3A13%3A45Z&sp=r&sv=2024-08-04&sr=b&scid=6a3a534a-9d79-5602-b1f7-ed78e518129a&skoid=e9d2f8b1-028a-4cff-8eb1-d0e66fbefcca&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-09-05T17%3A44%3A05Z&ske=2025-09-06T17%3A44%3A05Z&sks=b&skv=2024-08-04&sig=yEx/CqfWhmQKfBedCWTIZpFr6XR4RUn/lvzl75emBzo%3D',
