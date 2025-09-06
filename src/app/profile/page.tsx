@@ -24,7 +24,7 @@ import {
 } from '@/components/ui/select';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Calendar as CalendarIcon, Edit, LogOut, Plus, Shield, ExternalLink, ArrowLeft, Upload } from 'lucide-react';
+import { Calendar as CalendarIcon, Edit, LogOut, Plus, Shield, ExternalLink, ArrowLeft, Upload, History } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { campaigns as defaultCampaigns } from '@/lib/data';
@@ -204,6 +204,9 @@ export default function ProfilePage() {
                 <Link href="/my-campaigns" passHref>
                   <Button variant="ghost" className="w-full justify-start text-left glass-button text-white"><Shield className="mr-2 h-4 w-4" /> My Campaigns</Button>
                 </Link>
+                 <Link href="/history" passHref>
+                  <Button variant="ghost" className="w-full justify-start text-left glass-button text-white"><History className="mr-2 h-4 w-4" /> Donation History</Button>
+                </Link>
                 <Button variant="ghost" className="w-full justify-start text-left glass-button text-white"><LogOut className="mr-2 h-4 w-4" /> Logout</Button>
                  <Link href="/campaigns" passHref>
                   <Button variant="ghost" className="w-full justify-start text-left glass-button text-white mt-4"><ExternalLink className="mr-2 h-4 w-4" /> View Campaigns</Button>
@@ -325,5 +328,3 @@ export default function ProfilePage() {
     </div>
   );
 }
-
-    
