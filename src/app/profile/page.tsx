@@ -1,4 +1,3 @@
-
 'use client';
 import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
@@ -202,7 +201,9 @@ export default function ProfilePage() {
                     </form>
                   </DialogContent>
                 </Dialog>
-                <Button variant="ghost" className="w-full justify-start text-left glass-button text-white"><Shield className="mr-2 h-4 w-4" /> My Campaigns</Button>
+                <Link href="/my-campaigns" passHref>
+                  <Button variant="ghost" className="w-full justify-start text-left glass-button text-white"><Shield className="mr-2 h-4 w-4" /> My Campaigns</Button>
+                </Link>
                 <Button variant="ghost" className="w-full justify-start text-left glass-button text-white"><LogOut className="mr-2 h-4 w-4" /> Logout</Button>
                  <Link href="/campaigns" passHref>
                   <Button variant="ghost" className="w-full justify-start text-left glass-button text-white mt-4"><ExternalLink className="mr-2 h-4 w-4" /> View Campaigns</Button>
@@ -324,3 +325,5 @@ export default function ProfilePage() {
     </div>
   );
 }
+
+    
